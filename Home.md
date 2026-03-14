@@ -23,8 +23,12 @@ This is an analysis of my fitness data from these five years, how I did it, and 
 
 # Insights into Health
 
+**[[Report | Insights into Health]]**
+
 ---
 
 # A Data-Based Approach to Sustained Daily Fitness
+
+**[[Report | A Data-Based Approach to Sustained Daily Fitness]]**
 
 ---
