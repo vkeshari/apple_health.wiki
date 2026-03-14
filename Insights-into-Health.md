@@ -51,3 +51,5 @@ The result is `1826` days of data, which translates to any of:
 > * Time spent in East and South East Asia: China Standard Time (CST): `UTC +0800`
 >
 > As a result, there are small deviations in measurements of daily totals. However, these do not affect long-term aggregate analysis that this report focuses on.
+
+---
