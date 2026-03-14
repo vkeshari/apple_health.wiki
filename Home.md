@@ -29,6 +29,6 @@ This is an analysis of my fitness data from these five years, how I did it, and 
 
 # A Data-Based Approach to Sustained Daily Fitness
 
-**[[Report | A Data-Based Approach to Sustained Daily Fitness]]**
+**[[Report | A Data‐Based Approach to Sustained Daily Fitness]]**
 
 ---
