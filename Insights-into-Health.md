@@ -57,8 +57,8 @@ The result is `1826` days of data, which translates to any of:
 ### Data Types
 
 There are two types of metrics available from the exported Apple Health data:
-**Additive Measures**: This is data that can be counted and summed over periods of time.
-**Non-Additive Measures**: This is data that is sampled at points in time, and cannot be "counted".
+* **Additive Measures**: This is data that can be counted and summed over periods of time.
+* **Non-Additive Measures**: This is data that is sampled at points in time, and cannot be "counted".
 
 #### Additive Measures (count-type data)
 
