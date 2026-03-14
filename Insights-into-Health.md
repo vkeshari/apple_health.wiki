@@ -56,12 +56,49 @@ The result is `1826` days of data, which translates to any of:
 
 ### Data Types
 
-There are two types of data.
+There are two types of metrics available from the exported Apple Health data:
+**Additive Measures**: This is data that can be counted and summed over periods of time.
+**Non-Additive Measures**: This is data that is sampled at points in time, and cannot be "counted".
 
-(TODO)
+#### Additive Measures (count-type data)
+
+We will look at the following metrics in this report:
+* `ActiveEnergyBurned`: Number of calories burned through activity.
+* `AppleExerciseTime`: Number of minutes spent exercising.
+* `AppleStandTime`: Number of minutes spent standing.
+* `DistanceWalkingRunning`: Distance in km walked or run.
+* `FlightsClimbed`: Number of floors climbed.
+* `StepCount`: Number of steps taken.
+* `TimeInDaylight`: Number of minutes spent in daylight.
+
+Additive Measures can be counted and summed over longer periods of time to get totals.
+
+> For example: The total distance walked in a day is simply the sum of distances walked in each hour.
+
+#### Non-Additive Measures (series-type data)
+
+We won't do much analysis of this type of data, but here are some examples of metrics available:
+* `HeartRate`: Measured heart rate at a point in time.
+* `RestingHeartRate`: Measured heart rate at a point in time when at rest.
+* `RespiratoryRate`: Breathing rate measured at a point in time.
+* `StairAscentSpeed`: Speed going up the stairs measured at a point in time.
+* `WalkingAsymmetryPercentage`: Walking assymmetry measured at a point in time.
+
+Non-additive measures are point measurements at specific times. Therefore, we cannot sum them and must use other measures to aggregate them.
+
+> For example: If we take 100 heart rate measurements in an hour, we cannot just add them up to get the hourly value.
 
 ### Data Aggregation
 
-(TODO)
+Much of our analysis will be on data over long periods of time.
+
+For consistency, each data type is first normalized into Daily Values.
+
+* For **Additive Measures**, the Daily Value is the sum of all values in that day.
+* For **Non-additive measures**:
+  * First, we take the median value (one point measurement) from each hour to get hourly values for that hour (if data is available).
+  * Next, we take the average of all available hourly values in a day to get the Daily Value for that day.
+
+**Daily Values will form the basis of all our analysis.**
 
 ---
