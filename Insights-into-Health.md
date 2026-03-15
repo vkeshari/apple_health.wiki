@@ -173,7 +173,7 @@ For non-additive measures (series-type data), we will use a line graph.
 * Average Stair Ascent Speed has been mostly consistent at `0.25 - 0.3 m/s` as well.
   > I like to run up stairs leaping two at a time for quick cardio bursts, hence the speed.
 * A brief jump in both ascent and descent speed can be seen in the second half of 2023.
-  > This is when I was taking the underground every day in **London, UK**, and walking up and down moving escalators is likely adding some "extra speed" as noise.
+  > This is when I was taking the Underground every day in **London, UK**, and walking up and down moving escalators is likely adding some "extra speed" as noise.
 
 ## Heart Health
 
@@ -194,7 +194,7 @@ This is where it gets interesting.
     * To put this in context, these are Resting Heart Rate values often measured in Olympic athletes.
     > In case you are wondering how I managed to do this, see One-Minute Heart Rate Recovery below.
     >
-    > By the way, a dip in resting heart rate (and heart rate recovery) is a good thing.
+    > By the way, a dip in Resting Heart Rate is a good thing (lower is better).
     >
     > > Don't worry, it's not Bradycardia. I did a treadmill test (TMT) and consulted a heart specialist at Manipal Hospital in Bengaluru when I noticed this dip. She reassured me that it was normal for high-performing individuals.
 * One-Minute Heart Rate Recovery has consistenly stayed in the `30 - 35 bpm/min` range, with the following anomalies:
@@ -212,8 +212,7 @@ This is where it gets interesting.
     > * I ate a healthy breakfast heavy on fruit, fiber and protein every morning.
     >
   * Similarly, during a similar drop in Resting Heart Rate observed during mid-late 2022 earlier:
-    > * I was commuting to work at a company in Silicon Valley that serves healthy meals to employees,
-    > * I was having a healthy breakfast and lunch in the workplace for 3 days a week (after two and a half years of only eating at home during WFH), and
+    > * I was commuting to work at a large tech company in Silicon Valley that serves meals to employees, and having a healthy breakfast and lunch in the workplace for 3 days a week (after two and a half years of only eating at home during WFH), and
     > * I was getting regular sleep because of the need to commute to work regularly while also avoiding Bay Area traffic _(IYKYK :D)_.
   * There is another spike up to `40` in mid-late 2025.
     > In 2025, I tried to recreate the "magic of 2024" again. I was doing the same workouts as before, but this time without a daily pre-prepared breakfast buffet. Instead:
