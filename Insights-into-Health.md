@@ -38,7 +38,7 @@ All data was exported from the Apple Health app on my iPhone and extracted from 
 
 > [!NOTE]
 >
-> This library can be used as is with your own `export.xml` file, and all parameters are available in a well-structured `params.py` file. I encourage you to analyze your own fitness data for personal insights on your health.
+> This library can be used "as-is" with your own `export.xml` file, and all parameters are available in a well-structured `params.py` file. I encourage you to analyze your own fitness data for personal insights on your health.
 
 ### Time Range
 
@@ -74,7 +74,7 @@ We will look at the following metrics in this report:
 * `ActiveEnergyBurned`: Number of calories burned through activity.
 * `AppleExerciseTime`: Number of minutes spent exercising.
 * `AppleStandTime`: Number of minutes spent standing.
-* `DistanceWalkingRunning`: Distance in km walked or run.
+* `DistanceWalkingRunning`: Distance in `km` walked or run.
 * `FlightsClimbed`: Number of floors climbed.
 * `StepCount`: Number of steps taken.
 * `TimeInDaylight`: Number of minutes spent in daylight.
@@ -100,13 +100,13 @@ Non-additive measures are point measurements at specific times. Therefore, we ca
 
 Much of our analysis will be on data over long periods of time.
 
-For consistency, each data type is first normalized into Daily Values.
+For consistency, each data type is first normalized into **Daily Values**.
 
 * For **Additive Measures**, the Daily Value is the sum of all values in that day.
 * For **Non-additive Measures**:
   * First, we take the median value (one point measurement) from each hour to get hourly values for that hour (if data is available).
-    > This filters out point irregularities that may be caused by sensor errors due to physical movement of the watch on my wrist during exercise.
-  * Next, we take the average of all available hourly values in a day to get the Daily Value for that day.
+    > This filters out point irregularities that may be caused by sensor errors due to physical movement of the watch on the wrist during exercise.
+  * Next, we take the average of all available hourly values in a day to get the **Daily Value** for that day.
 
 **Daily Values will form the basis of all our analysis.**
 
@@ -121,7 +121,7 @@ For non-additive measures (series-type data), we will use a line graph.
 <details><summary> About Line Graphs </summary><br>
 
   Line Graphs show changes in series-type data over time.
-  * On the horizontal axis is time, starting in 2021 and ending in 2026.
+  * On the horizontal axis is **Time**, starting in 2021 and ending in 2026.
   * On the vertical axis is the relevant metric.
 
   The following data is shown:
@@ -205,8 +205,8 @@ This is where it gets interesting.
     >
     > During this time:
     > * I got 8 hours of regular sleep every day,
-    > * Went to sleep and woke up at roughly the same time every day, and
-    > * Ate a healthy breakfast heavy on fruit, fiber and protein every morning.
+    > * I went to sleep and woke up at roughly the same time every day, and
+    > * I ate a healthy breakfast heavy on fruit, fiber and protein every morning.
     >
   * Similarly, during a similar drop in Resting Heart Rate observed during mid-late 2022 earlier:
     > * I was commuting to work at a company in Silicon Valley that serves healthy meals to employees,
