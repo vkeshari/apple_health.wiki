@@ -19,7 +19,7 @@ All data analyzed here was collected on my Apple Watch while I wore it:
 >
 > * I have measured and updated my weight in the Apple Health app every morning (except when a weight scale wasn't available).
 >   * This keeps calorie burn and `VO2 Max` estimates consistent with changes in my weight.
-> * I have gone on at least one outdoor walk longer than 1 km every day.
+> * I have gone on at least one outdoor walk longer than `1 km` every day.
 >   * This calibrates sensors to measure arm-swing, stride-length and walking speed correctly.
 >   * As steady-state exercise, this also calibrates baseline heart rate.
 > * I have recorded every workout, including every time I went on a non-trivial walk.
@@ -55,10 +55,10 @@ The result is `1826` days of data, which translates to any of:
 > During this time, I have lived in and travelled to many timezones including daylight savings time changes. Since the Apple Health app exports all historical data only in one timezone, I have adjusted the timestamps of each measurement to match the "rough" timezone that I was mostly in during each time period.
 >
 > **Timezone adjustments:**
-> * Time spent in **USA**: Pacific Daylight Time (PDT): `UTC -0700`
-> * Time spent in **Europe**: British Summer Time (BST): `UTC +0100`
-> * Time spent in **South Asia**: Indian Standard Time (IST): `UTC +0530`
-> * Time spent in **East and South East Asia**: China Standard Time (CST): `UTC +0800`
+> * Time spent in **USA**: adjusted to **Pacific Daylight Time (PDT)**: `UTC -0700`
+> * Time spent in **Europe**: adjusted to **British Summer Time (BST)**: `UTC +0100`
+> * Time spent in **South Asia**: adjusted to **Indian Standard Time (IST)**: `UTC +0530`
+> * Time spent in **East and South East Asia**: adjusted to **China Standard Time (CST)**: `UTC +0800`
 >
 > As a result, there are small deviations in measurements of daily totals. However, these do not affect long-term aggregate analysis that this report focuses on.
 
@@ -87,10 +87,13 @@ Additive Measures can be counted and summed over longer periods of time to get t
 
 We won't do much analysis of this type of data, but here are some examples of metrics available:
 * `HeartRate`: Measured heart rate at a point in time.
+* `HeartRateRecoveryOneMinute`: Measured reduction in heart rate for one minute after intense exercise.
 * `RestingHeartRate`: Measured heart rate at a point in time when at rest.
 * `RespiratoryRate`: Breathing rate measured at a point in time.
-* `StairAscentSpeed`: Speed going up the stairs measured at a point in time.
+* `StairAscentSpeed`: Speed going up the stairs measured at a point in time in `m/s`.
+* `StairDescentSpeed`: Speed going down the stairs measured at a point in time in `m/s`.
 * `WalkingAsymmetryPercentage`: Walking asymmetry measured at a point in time.
+* `WalkingSpeed`: Walking Speed in `km/h` measure at a point in time.
 
 Non-additive measures are point measurements at specific times. Therefore, we cannot sum them and must use other measures to aggregate them.
 
@@ -104,7 +107,7 @@ For consistency, each data type is first normalized into **Daily Values**.
 
 * For **Additive Measures**, the Daily Value is the sum of all values in that day.
 * For **Non-additive Measures**:
-  * First, we take the median value (one point measurement) from each hour to get hourly values for that hour (if data is available).
+  * First, we take the median value (one point measurement) from each hour to get an hourly value for that hour (if data is available).
     > This filters out point irregularities that may be caused by sensor errors due to physical movement of the watch on the wrist during exercise.
   * Next, we take the average of all available hourly values in a day to get the **Daily Value** for that day.
 
