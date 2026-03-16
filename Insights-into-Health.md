@@ -316,6 +316,7 @@ For Additive measures (count-type data), we will use a histogram.
   > This is more than the circumference of Mars, or about half the circumference of Earth.
 * Total Floors Climbed: `27,048`
   > This is more than `81 km`, higher than 9 Mount Everests, or almost 100 Burj Khalifas.
+  >
   > This is also about `50 miles`, or the recognized edge of outer space as per NASA.
 * Total Time Spent Exercising: `3374 hr 31 min`
   > This is more than `140` days, or about 1 year and 8 months of working 40 hours a week.
@@ -324,15 +325,15 @@ For Additive measures (count-type data), we will use a histogram.
 
 ### Most Active Days
 
-I burned more than `2500` calories on the following `5` days.
+I burned more than `2500` calories on the following 5 days.
 
 | Date | Calories | Distance (km) | # Floors | Stand Mins. | Notes |
 | --: | --: | --: | --: | --: | :-- |
-| `2021-06-##` | `3456` | `44.7` | `194` | `683` | Walking in **San Francisco, USA** (Summer Solstice 2021) |
+| `2021-06-##` | `3456` | `44.7` | `194` | `683` | Walking in **San Francisco, USA** |
 | `2023-06-##` | `2965` | `21.8` | `291` | `431` | Hike to **Ben Nevis** (`1345m`) in **Scotland** |
 | `2024-11-##` | `2891` | `24.6` | `418` | `473` | Hike to **Sunset Peak** (`869m`) and **Lantau Peak** (`934m`) in **Hong Kong** |
 | `2023-08-##` | `2650` | `21.6` | `281` | `402` | Hike to **Matterhorn Base Camp** (`3260m`) in **Switzerland** |
-| `2024-11-##` | `2518` | `34.8` | `14` | `556` | Walking in **Taipei, Taiwan** (a perfect weather day) |
+| `2024-11-##` | `2518` | `34.8` | `14` | `556` | Walking in **Taipei, Taiwan** |
 
 > Notice how none of these days involved going to the gym or lifting weights. The last one didn't even involve going up many floors. A reminder that walking (and mobility in general) is the most sustainable form of exercise. More on this later.
 
