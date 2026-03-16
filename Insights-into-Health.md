@@ -30,7 +30,7 @@ All data analyzed here was collected on my Apple Watch while I wore it:
 >
 > To the best of my understanding, this is the most I could have possibly done to get the most accurate measurements while also continuing to live a normal life working as a Software Engineer.
 >
-> Note that during this time, Apple released several software updates for the device, some of which may have changed the way sensor data is calibrated or interpreted. There is nothing I could have done about it. However, the precautions taken above would have reduced the temporary impact of these changes (if any) as much as possible.
+> Note that during this time, Apple released several software updates for the device, some of which may have changed the way sensor data is calibrated or interpreted. There is nothing I could have done about it. Additionally, I had to factory-reset my watch 3 times during this 5 year period to pair it with new phones, which may have caused similar inconsistencies. However, the precautions taken above would have reduced the temporary impact of these changes (if any) as much as possible.
 
 ## Data Extraction
 
@@ -77,7 +77,6 @@ We will look at the following metrics in this report:
 * `DistanceWalkingRunning`: Distance in `km` walked or run.
 * `FlightsClimbed`: Number of floors climbed.
 * `StepCount`: Number of steps taken.
-* `TimeInDaylight`: Number of minutes spent in daylight.
 
 Additive Measures can be counted and summed over longer periods of time to get totals.
 
@@ -135,7 +134,7 @@ For non-additive measures (series-type data), we will use a line graph.
 
 </details>
 
-> A quick reminder that each data point on these graphs is a daily median of hourly averages.
+> A reminder that each data point in these graphs is a daily median of hourly averages.
 
 ## Walking
 
@@ -235,7 +234,7 @@ The data on heart health above makes one thing very clear:
 
 For Additive measures (count-type data), we will use a histogram.
 
-> There is a ton of data in these graphs, so please read this.
+> There is a lot of data in these graphs, so please read this.
 
 <details><summary> About these Histograms </summary><br>
 
@@ -261,7 +260,58 @@ For Additive measures (count-type data), we will use a histogram.
 
 </details>
 
-## Active Energy
+> A reminder that each data point in these graphs is a daily total.
+
+## Calories Burned
+
+<details><summary> Active Energy (calories) </summary><br>
+  <img src="images/hist/DAILY_ActiveEnergyBurned_20210101_20260101.png" width = "100%">
+</details>
 
 ### Observations
 
+(TODO)
+
+## Mobility
+
+<details><summary> Number of Steps </summary><br>
+  <img src="images/hist/DAILY_StepCount_20210101_20260101.png" width = "100%">
+</details>
+
+<details><summary> Distance Walked or Run (km) </summary><br>
+  <img src="images/hist/DAILY_DistanceWalkingRunning_20210101_20260101.png" width = "100%">
+</details>
+
+<details><summary> Flights Climbed </summary><br>
+  <img src="images/hist/DAILY_FlightsClimbed_20210102_20260101.png" width = "100%">
+</details>
+
+### Observations
+
+> Note: 183 days with 0 floors climbed are not included in the 'Flights Climbed' graph.
+
+(TODO)
+
+## Time Spent on Health
+
+<details><summary> Exercise Time (minutes) </summary><br>
+  <img src="images/hist/DAILY_AppleExerciseTime_20210101_20260101.png" width = "100%">
+</details>
+
+<details><summary> Standing Time (minutes) </summary><br>
+  <img src="images/hist/DAILY_AppleStandTime_20210101_20260101.png" width = "100%">
+</details>
+
+### Observations
+
+(TODO)
+
+## Top 10 Days
+
+(TODO)
+
+---
+
+# Data Correlations
+
+(TODO)
