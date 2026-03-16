@@ -8,7 +8,7 @@ All data analyzed here was collected on my Apple Watch while I wore it:
 * **Every day**, and
 * **For 5 years straight**.
 
-> Of course I took it off during some activities like showering (when it also charged), but I put it immediately back on every time.
+> Of course, I took it off during some activities like showering (when it also charged), but I put it  back on immediately every time.
 
 > I should add that I also closed my rings every day, which makes it a 5 year long unbroken streak.
 
@@ -42,7 +42,7 @@ All data was exported from the Apple Health app on my iPhone and extracted from 
 
 ### Time Range
 
-The data analysed in this report is from the following time period: `2021-01-01` to `2025-12-31` (exactly 5 years).
+The data analyzed in this report is from the following time period: `2021-01-01` to `2025-12-31` (exactly 5 years).
 
 The result is `1826` days of data, which translates to any of:
 * `261` Weeks
@@ -113,18 +113,18 @@ For consistency, each data type is first normalized into **Daily Values**.
 
 **Daily Values will form the basis of all our analysis.**
 
+Let's begin by looking at how daily values of key health metrics have changed over time during these 5 years.
+
 ---
 
 # Metrics Over Time: Non-additive Measures
 
-Let's begin by looking at how key health metrics have changed over time during these 5 years.
-
 For non-additive measures (series-type data), we will use a line graph.
 
-<details><summary> About Line Graphs </summary><br>
+<details><summary> About these Line Graphs </summary><br>
 
   Line Graphs show changes in series-type data over time.
-  * On the horizontal axis is **Time**, starting in 2021 and ending in 2026.
+  * On the horizontal axis is **Time**, starting in `2021-Jan` and ending in `2025-Dec`.
   * On the vertical axis is the relevant metric.
 
   The following data is shown:
@@ -154,7 +154,7 @@ For non-additive measures (series-type data), we will use a line graph.
     > Bengaluru is the least walking-friendly place I have lived in during the last 5 years, and it took a while to find the right lifestyle to pick up speed again.
 * Average Walking Symmetry shows a much more interesting trend:
   * When I started my fitness journey, it was as high as 20%.
-  * It took two and half years of daily exercise and mobility to gradually bring this down to less than 5%, where it has stayed since then.
+  * It took two and a half years of daily exercise and mobility to gradually bring this down to less than 5%, where it has stayed since then.
     > A humble reminder that building fitness takes **patience and consistency**. I essentially re-programmed my gait during this period by walking 1km+ every day.
 
 ## Stairs
@@ -181,7 +181,7 @@ For non-additive measures (series-type data), we will use a line graph.
   <img src="images/line/RestingHeartRate_20210101_20260101.png" width = "100%">
 </details>
 
-> Note: Lower Resting Heart Rate is a better.
+> Note: Lower Resting Heart Rate is better.
 
 <details><summary> Heart Rate Recovery (one-minute) </summary><br>
   <img src="images/line/HeartRateRecoveryOneMinute_20220701_20260101.png" width = "100%">
@@ -210,7 +210,7 @@ This is where it gets interesting.
     >
     > * I got 8 hours of regular sleep every day with roughly the same sleep and wake time every day, and
     > * I ate a healthy breakfast heavy on fruit, fiber and protein every morning.
-     
+
     > During an earlier period of better health during mid-late 2022 (observed in Resting Heart Rate graph above):
     >
     > * I was commuting to work (after two and a half years of WFH), and hence getting regular sleep, and
@@ -223,18 +223,45 @@ This is where it gets interesting.
 
 The data on heart health above makes one thing very clear:
 
-**Regular Sleep** and a **Healthy Diet** are way more important to maintaining a healthy heart than you might otherwise think.
-
 > [!IMPORTANT]
 >
-> **I want to stress upon this**: It is often assumed that health is all about exercise and running and lifting weights and fitness classes (or whatever), but the impact of regular sleep and a healthy diet is overlooked.
+> **The Takeaway**: It is often assumed that health is solely about exercise (running, lifting weights, fitness classes, etc.).
 >
-> Let this data be **proof** that both of those things **(sleep and diet)** are just as important for your health as exercise.
+> This data provides **empirical proof** that **Regular Sleep** and a **Healthy Diet** are just as important for health as the workouts themselves.
 
 ---
 
 # Metrics Over Time: Additive Measures
 
-(TODO)
+For Additive measures (count-type data), we will use a histogram.
 
+> There is a ton of data in these graphs, so please read this.
+
+<details><summary> About these Histograms </summary><br>
+
+  Histograms show the distribution of count-type data over the entire time period.
+  * On the horizontal axis is the relevant metric, with daily values grouped into buckets.
+  * On the vertical axis is the number of days (during the 5-year period) when the relevant metric was in each bucket.
+
+  The following data is also shown:
+  * The overall `average` value as a broken vertical line.
+  * The `50th`, `75th`, `90th` and `95th` percentile values as dotted vertical lines.
+  * Intervals of values (around `median`) as shaded regions that get darker for tighter intervals.
+    * Middle `90%` interval: `5th` to `95th` percentile values.
+    * Middle `80%` interval: `10th` to `90th` percentile values.
+    * Middle `50%` interval: `25th` to `75th` percentile values.
+    > Note that the upper limit of each interval is the same as the percentiles mentioned above.
+  * Metrics about the data on the right:
+    * Total number of points.
+    * Distribution metrics (`average`, `stddev`, `skew`, `kurtosis`).
+    * Order metrics (percentiles) and intervals around `median`.
+      > Note that these are the same intervals shown on the graph.
+    * 10 largest daily values
+      > Note that some of these values overflow to the right and are hene not visible on the graph.
+
+</details>
+
+## Active Energy
+
+### Observations
 
