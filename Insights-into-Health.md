@@ -89,7 +89,7 @@ We won't do much analysis of this type of data, but here are some examples of me
 * `HeartRate`: Measured heart rate at a point in time.
 * `HeartRateRecoveryOneMinute`: Measured reduction in heart rate for one minute after intense exercise.
 * `RestingHeartRate`: Measured heart rate at a point in time when at rest.
-* `RespiratoryRate`: Breathing rate measured at a point in time.
+* `RespiratoryRate`: Breathing rate measured at a point in time (during sleep).
 * `StairAscentSpeed`: Speed going up the stairs measured at a point in time in `m/s`.
 * `StairDescentSpeed`: Speed going down the stairs measured at a point in time in `m/s`.
 * `WalkingAsymmetryPercentage`: Walking asymmetry measured at a point in time.
@@ -173,7 +173,7 @@ For non-additive measures (series-type data), we will use a line graph.
 * Average Stair Ascent Speed has been mostly consistent at `0.25 - 0.3 m/s` as well.
   > I like to run up stairs leaping two at a time for quick cardio bursts, hence the speed.
 * A brief jump in both ascent and descent speed can be seen in the second half of 2023.
-  > This is when I was taking the Underground every day in **London, UK**, and walking up and down moving escalators is likely adding some "extra speed" as noise.
+  > This is when I was taking the Underground every day in **London, UK**. Walking up and down moving escalators is likely adding some "extra speed" as noise.
 
 ## Heart Health
 
@@ -181,49 +181,47 @@ For non-additive measures (series-type data), we will use a line graph.
   <img src="images/line/RestingHeartRate_20210101_20260101.png" width = "100%">
 </details>
 
+> Note: Lower Resting Heart Rate is a better.
+
 <details><summary> Heart Rate Recovery (one-minute) </summary><br>
   <img src="images/line/HeartRateRecoveryOneMinute_20220701_20260101.png" width = "100%">
 </details>
+
+> Note about time period: The graph begins in late 2022 since Apple Watch did not record this metric earlier.
+>
+> Additionally, some anomalous data can be seen during `2023-Oct`, `2024-Oct` and `2025-Feb`. This is when I had to factory-reset my watch to pair with new phones, so it's likely calibration noise.
 
 ### Observations
 
 This is where it gets interesting.
 
 * Average Resting Heart Rate has consistently stayed in the `50 - 55 bpm` range, with two notable dips:
-  * In the second halves of 2022 and 2024, there are dips to `~45 bpm`, with daily values often dipping below `40 bpm` to as low as `38 bpm` on some days.
-    * To put this in context, these are Resting Heart Rate values often measured in Olympic athletes.
-    > In case you are wondering how I managed to do this, see One-Minute Heart Rate Recovery below.
+  * In the second halves of 2022 and 2024, there are dips to `~45 bpm`, with daily values often dipping below `40 bpm`.
+    > To put this in context, these are Resting Heart Rate values often measured in Olympic athletes.
     >
-    > By the way, a dip in Resting Heart Rate is a good thing (lower is better).
-    >
-    > > Don't worry, it's not Bradycardia. I did a treadmill test (TMT) and consulted a heart specialist at Manipal Hospital in Bengaluru when I noticed this dip. She reassured me that it was normal for high-performing individuals.
-* One-Minute Heart Rate Recovery has consistenly stayed in the `30 - 35 bpm/min` range, with the following anomalies:
-  > A quick note about the time period here: Apple Watch did not record this metric until late 2022, so that's where the graph starts.
+    > > Don't worry, it's not Bradycardia. I consulted a heart specialist and got a treadmill test (TMT) done to be sure.
+* One-Minute Heart Rate Recovery has consistently stayed in the `30 - 35 bpm/min` range, with the following anomalies:
   * There is a peak above `35` in late 2023.
     > This is when I was hiking in **Scotland**, **Austria** and **Switzerland**. The regular cardio must have improved heart health.
   * There is a dip below `30` in early 2024.
-    > As mentioned before, this is when I moved to **Bengaluru, India** and suddenly found myself in an environment that seems to have been (for whatever reason) designed to be hostile to healthy living.
-  * Most noticeably, there is a massive spike to `50 - 55` in mid-late 2024.
-    > I was doing the same workouts during this time as I was doing before, but with one change: During this time I was staying at a serviced apartment without the chaos of a 9-5 job.
+    > As mentioned before, this is when I moved to **Bengaluru, India** and suddenly found myself in an environment that seems to have been (for whatever reason) designed to be hostile to healthy outdoor living.
+  * Most noticeably, there is a massive spike to `50` in mid-late 2024.
+    > I was doing workouts with similar intensity as before, but with these changes in lifestyle for four months (staying at a serviced apartment):
     >
-    > During this time:
-    > * I got 8 hours of regular sleep every day,
-    > * I went to sleep and woke up at roughly the same time every day, and
+    > * I got 8 hours of regular sleep every day with roughly the same sleep and wake time every day, and
     > * I ate a healthy breakfast heavy on fruit, fiber and protein every morning.
+     
+    > During an earlier period of better health during mid-late 2022 (observed in Resting Heart Rate graph above):
     >
-  * Similarly, during a similar drop in Resting Heart Rate observed during mid-late 2022 earlier:
-    > * I was commuting to work at a large tech company in Silicon Valley that serves meals to employees, and having a healthy breakfast and lunch in the workplace for 3 days a week (after two and a half years of only eating at home during WFH), and
-    > * I was getting regular sleep because of the need to commute to work regularly while also avoiding Bay Area traffic _(IYKYK :D)_.
+    > * I was commuting to work (after two and a half years of WFH), and hence getting regular sleep, and
+    > * I was having a healthy breakfast and lunch at work 3 days a week.
   * There is another spike up to `40` in mid-late 2025.
-    > In 2025, I tried to recreate the "magic of 2024" again. I was doing the same workouts as before, but this time without a daily pre-prepared breakfast buffet. Instead:
-    > * I was living in my own apartment now and preparing my own meals, and
-    > * My sleep schedule was sometimes intentionally sabotaged by jealous in-laws because _"it was fun"_ for them.
-
-Overall, the observations related to heart health show a very interesting result, discussed below. 
+    > In 2025, I tried to recreate the "magic of 2024" again, but it only lasted two months before I had to travel again.
+  * Also of note is how quickly Heart Rate Recovery went back down each time when I stopped getting regular sleep and/or eating a healthy breakfast daily.
 
 ## The First "WOW" Moment
 
-The observations above make one thing very clear:
+The data on heart health above makes one thing very clear:
 
 **Regular Sleep** and a **Healthy Diet** are way more important to maintaining a healthy heart than you might otherwise think.
 
@@ -231,7 +229,7 @@ The observations above make one thing very clear:
 >
 > **I want to stress upon this**: It is often assumed that health is all about exercise and running and lifting weights and fitness classes (or whatever), but the impact of regular sleep and a healthy diet is overlooked.
 >
-> Let these observations be **proof** that both of those things **(sleep and diet)** are just as important for your health as exercise.
+> Let this data be **proof** that both of those things **(sleep and diet)** are just as important for your health as exercise.
 
 ---
 
