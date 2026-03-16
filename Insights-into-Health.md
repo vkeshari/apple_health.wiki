@@ -107,9 +107,9 @@ For consistency, each data type is first normalized into **Daily Values**.
 
 * For **Additive Measures**, the Daily Value is the sum of all values in that day.
 * For **Non-additive Measures**:
-  * First, we take the median value (one point measurement) from each hour to get an hourly value for that hour (if data is available).
-    > This filters out point irregularities that may be caused by sensor errors due to physical movement of the watch on the wrist during exercise.
-  * Next, we take the average of all available hourly values in a day to get the **Daily Value** for that day.
+  * First, we take the average value for each hour in the day (if data is available).
+  * Next, we take the median of all available average hourly values in the day to get the Daily Value.
+    > This filters out irregularities from hours involving sleep or exercise.
 
 **Daily Values will form the basis of all our analysis.**
 
@@ -135,7 +135,7 @@ For non-additive measures (series-type data), we will use a line graph.
 
 </details>
 
-> A quick reminder that each data point on these graphs is a daily average of hourly medians.
+> A quick reminder that each data point on these graphs is a daily median of hourly averages.
 
 ## Walking
 
