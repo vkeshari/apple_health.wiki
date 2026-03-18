@@ -345,13 +345,14 @@ For Additive measures (count-type data), we will use a histogram.
 * On 10% of days (`p90`), I climbed more than 30 floors.
 * On 5% of days (`p95`), I climbed more than 40 floors.
 * I climbed:
-  * More than `100` floors on 27 days.
-  * More than `150` floors on 15 days.
-  * More than `200` floors on 9 days.
-  * More than `250` floors on 5 days.
-* The most elevation gained in one day is a big outlier (44% higher than the next value): This day was spent hiking on **Lantau Island, Hong Kong**.
+  * More than `100` floors (height of Eiffel Tower) on 27 days.
+  * More than `150` floors (height of Petronas Twin Towers) on 15 days.
+  * More than `200` floors (height of Shanghai Tower) on 9 days.
+  * More than `250` floors (almost the height of Burj Khalifa) on 5 days.
+* The most elevation gained in one day is a big outlier:
   * This is 44% higher than the next value, the biggest single outlier among all metrics.
-  * It is also 26x of the mean and 38x of an "average day" (median). Hiking really is an "outlier" activity.
+  * It is also 26x of the mean and 38x of an "average day" (median).
+    > A reminder about just how much of an "outlier" activity Hiking really is.
 
 ## Time Spent on Health
 
@@ -365,7 +366,31 @@ For Additive measures (count-type data), we will use a histogram.
 
 ### Observations
 
-(TODO)
+* Once again, both of these graphs show a similar distribution as the Active Energy graph.
+
+> There's not much interesting in these graphs on top of what we've already discussed. Below are some key observations.
+
+**Exercise Time**
+
+* The median is at `99 min` and the average is `111 min`.
+* On 10% of days, I spent more than `2 hr 53 min` exercising.
+* On 5% of days, I spent more than `3 hr 28 min` exercising.
+* I spent:
+  * More than `4 hr` exercising on 43 days.
+  * More than `5 hr` exercising on 15 days.
+  * More than `6 hr` exercising on 6 days.
+
+> Note that exercise time includes any activity that causes an elevated heart rate (vs baseline), including walking.
+
+**Stand Time**
+
+* The median is at `3 hr 48 min` and the average is `3 hr 59 min`.
+* On 10% of days, I spent more than `5 hr 34 min` standing.
+* On 5% of days, I spent more than `6 hr 7 min` standing.
+* I spent:
+  * More than `7 hr` standing on 39 days.
+  * More than `8 hr` standing on 15 days.
+  * More than `9 hr` standing on 6 days.
 
 ## Key Metrics
 
@@ -390,31 +415,35 @@ I burned more than `2500` calories on the following 5 days.
 
 | Date | Calories | Distance (km) | # Floors | Stand Mins. | Notes |
 | --: | --: | --: | --: | --: | :-- |
-| `2021-06-##` | `3456` | `44.7` | `194` | `683` | Walking in **San Francisco, USA** |
-| `2023-06-##` | `2965` | `21.8` | `291` | `431` | Hike to **Ben Nevis** (`1345m`) in **Scotland** |
-| `2024-11-##` | `2891` | `24.6` | `418` | `473` | Hike to **Sunset Peak** (`869m`) and **Lantau Peak** (`934m`) in **Hong Kong** |
-| `2023-08-##` | `2650` | `21.6` | `281` | `402` | Hike to **Matterhorn Base Camp** (`3260m`) in **Switzerland** |
-| `2024-11-##` | `2518` | `34.8` | `14` | `556` | Walking in **Taipei, Taiwan** |
+| `2021-06-##` | **`3456`** | `44.7` | `194` | `683` | Walking in **San Francisco, USA** |
+| `2023-06-##` | **`2965`** | `21.8` | `291` | `431` | Hike to **Ben Nevis** (`1345m`) in **Scotland** |
+| `2024-11-##` | **`2891`** | `24.6` | `418` | `473` | Hike to **Sunset Peak** (`869m`) and **Lantau Peak** (`934m`) in **Hong Kong** |
+| `2023-08-##` | **`2650`** | `21.6` | `281` | `402` | Hike to **Matterhorn Base Camp** (`3260m`) in **Switzerland** |
+| `2024-11-##` | **`2518`** | `34.8` | `14` | `556` | Walking in **Taipei, Taiwan** |
 
 > Notice how none of these days involved going to the gym or lifting weights. The last one in Taipei didn't even involve going up any hills. A reminder that walking (and mobility in general) is the most sustainable form of exercise. More on this later.
 
 ### Biggest Vertical Climbs
 
-I climbed more than 250 floors hiking on these days:
+I climbed more than 250 floors hiking on the following 5 days.
 
 | Date | Calories | Distance (km) | # Floors | Stand Mins. | Notes |
 | --: | --: | --: | --: | --: | :-- |
-| `2024-11-##` | `2891` | `24.6` | `418` | `473` | Hike to **Sunset Peak** (`869m`) and **Lantau Peak** (`934m`) in **Hong Kong** |
-| `2023-06-##` | `2965` | `21.8` | `291` | `431` | Hike to **Ben Nevis** (`1345m`) in **Scotland** |
-| `2023-08-##` | `2650` | `21.6` | `281` | `402` | Hike to **Matterhorn Base Camp** (`3260m`) in **Switzerland** |
-| `2024-11-##` | `1795` | `16.7` | `264` | `308` | Hike to **Qixing Shan** (`1120m`) in **Taiwan** |
-| `2024-11-##` | `1812` | `16.6` | `252` | `316` | Hike along **Wilson Trail** (3 `400m+` peaks) in **Hong Kong** |
+| `2024-11-##` | `2891` | `24.6` | **`418`** | `473` | Hike to **Sunset Peak** (`869m`) and **Lantau Peak** (`934m`) in **Hong Kong** |
+| `2023-06-##` | `2965` | `21.8` | **`291`** | `431` | Hike to **Ben Nevis** (`1345m`) in **Scotland** |
+| `2023-08-##` | `2650` | `21.6` | **`281`** | `402` | Hike to **Matterhorn Base Camp** (`3260m`) in **Switzerland** |
+| `2024-11-##` | `1795` | `16.7` | **`264`** | `308` | Hike to **Qixing Shan** (`1120m`) in **Taiwan** |
+| `2024-11-##` | `1812` | `16.6` | **`252`** | `316` | Hike along **Wilson Trail** (3 x `400m+` peaks) in **Hong Kong** |
+
+> The three biggest vertical climbs were all taller than Burj Khalifa (the tallest building in the World).
 
 > Note that these metrics are for the entire respective days (not just during the hikes).
 
 ## Surprising Similarity
 
-(TODO)
+We have noted several times in this section that the distribution of days is very similar for most metrics (except 'Flights Climbed').
+
+In the next section, we will dive deeper into these similar additive metrics.
 
 ---
 
