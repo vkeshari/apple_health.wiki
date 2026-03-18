@@ -271,7 +271,7 @@ For Additive measures (count-type data), we will use a histogram.
 ### Observations
 
 * The data resembles a right-skewed log-normal distribution with a characteristic long tail.
-* On an "average day", I burned between `840 - 900` calories.
+* On a "typical day", I burned between `840 - 900` calories.
   > This is the mode of the distribution (the tallest bucket).
   >
   > In fact, the three tallest buckets together (`780 - 960`) account for about 1/3rd of all days.
@@ -447,6 +447,18 @@ In the next section, we will dive deeper into these similar additive metrics.
 
 ---
 
-# Data Correlations
+# Data Reduction
+
+## Correlations
 
 (TODO)
+
+## Dimensionality Reduction
+
+(TODO)
+
+## The Most Important Metric
+
+(TODO)
+
+---
