@@ -270,9 +270,25 @@ For Additive measures (count-type data), we will use a histogram.
 
 ### Observations
 
-(TODO)
+* The data resembles a right-skewed log-normal distribution with a characteristic long tail.
+* On an "average day", I burned between `840 - 900` calories.
+  > This is the mode of the distribution (the tallest bucket).
+  >
+  > In fact, the three tallest buckets together (`780 - 960`) account for about 1/3rd of all days.
+* The median (`p50`) is at `989` calories.
+  > In other words, I burned more than `989` calories on half the days.
+* The average is `1065` calories, clearly skewed higher than both mode and median due to the long tail.
+* The middle 50% of days are also quite consistent at `864 - 1193`, only deviating `20%` higher than the median.
+* The long tail is where the interesting and memorable days lie:
+  * On 10% of days (`p90`), I burnt more than `1430` calories.
+  * On 5% of days (`p95`), I burnt more than `1646` calories.
+  * On 26 days, I burned more than `2000` calories, and on 5 days it was more than `2500`.
+    > Many of these days were long hikes, but many of them weren't. They weren't even "gym days". More on this later.
+  * The Top 10 days themselves have a long tail, with the top day at `3456` calories as an outlier.
+    * This is 17% higher than the next value.
+    > This was the first weekend after COVID restrictions were lifted in San Francisco, and I walked almost `45 km` through the hilly streets of the city in one day to celebrate.
 
-## Mobility
+## Mobility: Horizontal
 
 <details><summary> Number of Steps </summary><br>
   <img src="images/hist/DAILY_StepCount_20210101_20260101.png" width = "100%">
@@ -282,15 +298,60 @@ For Additive measures (count-type data), we will use a histogram.
   <img src="images/hist/DAILY_DistanceWalkingRunning_20210101_20260101.png" width = "100%">
 </details>
 
+### Observations
+
+* The graphs for Number of Steps and Distance look almost the same (because of course they do).
+  * Of particular note is just how similar these graphs look to the Active Energy graph above, showing the same right-skewed log-normal distribution with a characteristic long tail.
+  * One difference vs that graph is that there is not a clear "central" mode. Instead there are two peaks with a dip in the middle.
+    > Most of the days in the lower (left) buckets are from the time I spent in Bengaluru (reason discussed earlier).
+
+**Distance (km):**
+
+* The median and average are `11.1 km` and `11.8 km` respectively, slightly closer to each other than those for Active Energy.
+* In the middle 50% of days, I walked between `9.1 km` and `13.8 km`, a slightly wider interval around the median than for Active Energy.
+* On 10% of days (`p90`), I walked more than `17.2 km`.
+* I walked:
+  * More than `20.0 km` on 5% of days (`p95`).
+  * More than `25.0 km` on 21 days.
+  * More than `30 km` on 8 days.
+* The longest walk (`44.7 km`) was on the same day mentioned earlier under Active Energy.
+  * It is 28% higher than the next value.
+
+**Steps:**
+
+* The median and average are `14,521` and `15,426` respectively.
+* I walked:
+  * More than `25,000` steps on 100+ days.
+  * More than `30,000` steps on 35 days.
+  * More than `35,000` steps on 18 days.
+  * More than `40,000` steps on 7 days.
+* The most number of steps (`59,285`) were once again on the same day mentioned earlier.
+  * This is 36% higher than the next value.
+
+## Mobility: Vertical
+
 <details><summary> Flights Climbed </summary><br>
   <img src="images/hist/DAILY_FlightsClimbed_20210102_20260101.png" width = "100%">
 </details>
 
+> Note: 183 days with 0 floors climbed are not included in this graph.
+>
+> I don't know if values on these days are 0 because I climbed no floors on those days or if data simply wasn't recorded on those days (for whatever reason). There's no way to tell.
+
 ### Observations
 
-> Note: 183 days with 0 floors climbed are not included in the 'Flights Climbed' graph.
-
-(TODO)
+* This is the only graph that does not resemble the others. The distribution here is close to an exponential distribution (assuming the smallest bucket might have 183 more days).
+* The tail is **really** long. Values become so dispersed that a total of 28 days overflow to the right (values `>= 90` floors).
+* On 10% of days (`p90`), I climbed more than 30 floors.
+* On 5% of days (`p95`), I climbed more than 40 floors.
+* I climbed:
+  * More than `100` floors on 27 days.
+  * More than `150` floors on 15 days.
+  * More than `200` floors on 9 days.
+  * More than `250` floors on 5 days.
+* The most elevation gained in one day is a big outlier (44% higher than the next value): This day was spent hiking on **Lantau Island, Hong Kong**.
+  * This is 44% higher than the next value, the biggest single outlier among all metrics.
+  * It is also 26x of the mean and 38x of an "average day" (median). Hiking really is an "outlier" activity.
 
 ## Time Spent on Health
 
@@ -315,13 +376,13 @@ For Additive measures (count-type data), we will use a histogram.
 * Total Distance Walked: `21,628 km`
   > This is more than the circumference of Mars, or about half the circumference of Earth.
 * Total Floors Climbed: `27,048`
-  > This is more than `81 km`, higher than 9 Mount Everests, or almost 100 Burj Khalifas.
+  > This is more than `81 km`, higher than 9 Mount Everests, or almost as high as 100 Burj Khalifas.
   >
   > This is also about `50 miles`, or the recognized edge of outer space as per NASA.
 * Total Time Spent Exercising: `3374 hr 31 min`
-  > This is more than `140` days, or about 1 year and 8 months of working 40 hours a week.
+  > This is more than `140` full days, or about 1 year and 8 months of working 40 hours a week.
 * Total Time Spent Standing: `7281 hr 22 min`
-  > This is more than `300` days, or about 60 reruns of all 10 seasons of the TV show FRIENDS.
+  > This is more than `300` full days, or about 60 reruns of all 10 seasons of the TV show FRIENDS.
 
 ### Most Active Days
 
@@ -335,7 +396,25 @@ I burned more than `2500` calories on the following 5 days.
 | `2023-08-##` | `2650` | `21.6` | `281` | `402` | Hike to **Matterhorn Base Camp** (`3260m`) in **Switzerland** |
 | `2024-11-##` | `2518` | `34.8` | `14` | `556` | Walking in **Taipei, Taiwan** |
 
-> Notice how none of these days involved going to the gym or lifting weights. The last one didn't even involve going up many floors. A reminder that walking (and mobility in general) is the most sustainable form of exercise. More on this later.
+> Notice how none of these days involved going to the gym or lifting weights. The last one in Taipei didn't even involve going up any hills. A reminder that walking (and mobility in general) is the most sustainable form of exercise. More on this later.
+
+### Biggest Vertical Climbs
+
+I climbed more than 250 floors hiking on these days:
+
+| Date | Calories | Distance (km) | # Floors | Stand Mins. | Notes |
+| --: | --: | --: | --: | --: | :-- |
+| `2024-11-##` | `2891` | `24.6` | `418` | `473` | Hike to **Sunset Peak** (`869m`) and **Lantau Peak** (`934m`) in **Hong Kong** |
+| `2023-06-##` | `2965` | `21.8` | `291` | `431` | Hike to **Ben Nevis** (`1345m`) in **Scotland** |
+| `2023-08-##` | `2650` | `21.6` | `281` | `402` | Hike to **Matterhorn Base Camp** (`3260m`) in **Switzerland** |
+| `2024-11-##` | `1795` | `16.7` | `264` | `308` | Hike to **Qixing Shan** (`1120m`) in **Taiwan** |
+| `2024-11-##` | `1812` | `16.6` | `252` | `316` | Hike along **Wilson Trail** (3 `400m+` peaks) in **Hong Kong** |
+
+> Note that these metrics are for the entire respective days (not just during the hikes).
+
+## Surprising Similarity
+
+(TODO)
 
 ---
 
