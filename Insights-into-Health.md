@@ -317,7 +317,7 @@ For Additive measures (count-type data), we will use a histogram.
 * The longest walk (`44.7 km`) was on the same day mentioned earlier under Active Energy.
   * It is 28% higher than the next value.
 
-**Steps:**
+**Step Count:**
 
 * The median and average are `14,521` and `15,426` respectively.
 * I walked:
@@ -350,7 +350,7 @@ For Additive measures (count-type data), we will use a histogram.
   * More than `200` floors (height of Shanghai Tower) on 9 days.
   * More than `250` floors (almost the height of Burj Khalifa) on 5 days.
 * The most elevation gained in one day is a big outlier:
-  * This is 44% higher than the next value, the biggest single outlier among all metrics.
+  * This is 44% higher than the next value, the biggest single outlier among all measures.
   * It is also 26x of the mean and 38x of an "average day" (median).
     > A reminder about just how much of an "outlier" activity Hiking really is.
 
@@ -441,24 +441,175 @@ I climbed more than 250 floors hiking on the following 5 days.
 
 ## Surprising Similarity
 
-We have noted several times in this section that the distribution of days is very similar for most metrics (except 'Flights Climbed').
+We have noted several times in this section that the distribution of days is very similar for most additive measures (except 'Flights Climbed').
 
-In the next section, we will dive deeper into these similar additive metrics.
+In the next section, we will dive deeper into these observed similarities.
 
 ---
 
 # Data Reduction
 
+> [!NOTE]
+>
+> In the following sections, we will only be looking at additive data because that is where the interesting insights can be found.
+
 ## Correlations
 
-(TODO)
+<details><summary> About these Correlation Graphs </summary><br>
+
+  These are scatter plots, each between two measures at a time.
+
+  * The two measures are one on each axis.
+    > If `ActiveEnergyBurned` is one of the two measures, it is always on the vertical axis.
+  * Each point represents a Daily Value.
+  * Three types of correlation measures of these daily values are listed:
+    * Pearson correlation coefficient
+    * Spearman's rank correlation coefficient
+    * Kendall's tau coefficient
+    > We only really need to look at the Pearson correlation coefficient (`p`) for linear correlations but the others are shown for reference.
+  * The best straight-line fit based on linear regression for the data and its slope.
+
+</details>
+
+### Step Count vs Distance
+
+Let's start with the obvious: Of course Step Count and Distance Walked are highly correlated.
+
+<details><summary> Correlation: Step Count vs Distance </summary><br>
+  <img src="images/comparison/corr/DAILY_0_StepCount_DistanceWalkingRunning.png" width = "100%">
+</details>
+
+**Observations**
+
+* As expected, the two measures are highly correlated (`p = 0.99`)
+  * The fit line passes through the origin (`0, 0`).
+  * A slope of `1328.02` gives a direct correlation: `Step Count = 1328.02 * Distance`.
+    * The resulting average step length is `75.3 cm`.
+
+> [!IMPORTANT]
+>
+> Going forward, we will only look at Step Count as representative of both these measures.
+
+### Active Energy vs others
+
+<details><summary> Correlation: Active Energy vs others </summary><br>
+
+  * <details><summary> Correlation: Active Energy vs Exercise Time  </summary><br>
+      <img src="images/scatter/corr/DAILY_0_ActiveEnergyBurned_AppleExerciseTime.png" width = "100%">
+    </details>
+  * <details><summary> Correlation: Active Energy vs Stand Time  </summary><br>
+      <img src="images/scatter/corr/DAILY_0_ActiveEnergyBurned_AppleStandTime.png" width = "100%">
+    </details>
+  * <details><summary> Correlation: Active Energy vs Step Count </summary><br>
+      <img src="images/scatter/corr/DAILY_0_ActiveEnergyBurned_StepCount.png" width = "100%">
+    </details>
+</details>
+
+**Observations**
+
+* Exercise Time has the highest correlation with Active Energy (`p = 0.80`)
+* The other two measures have `p = ~0.75`
+
+### Step Count vs others
+
+<details><summary> Correlation: Step Count vs others </summary><br>
+
+  * <details><summary> Correlation: Step Count vs Exercise Time  </summary><br>
+      <img src="images/scatter/corr/DAILY_0_StepCount_AppleExerciseTime.png" width = "100%">
+    </details>
+  * <details><summary> Correlation: Step Count vs Stand Time  </summary><br>
+      <img src="images/scatter/corr/DAILY_0_StepCount_AppleStandTime.png" width = "100%">
+    </details>
+</details>
+
+**Observations**
+
+* Stand Time has the highest correlation with Step Count (`p = 0.89`)
+  > This is the second most correlated pair among all measures.
+* The other two measures, once again, have `p = ~0.75`
+  > Note that Step Count vs Active Energy is not shown here as it was already covered earlier.
+
+### Stand Time vs Exercise Time
+
+<details><summary> Correlation: Stand Time vs Exercise Time </summary><br>
+  <img src="images/scatter/corr/DAILY_0_AppleStandTime_AppleExerciseTime.png" width = "100%">
+</details>
+
+**Observations**
+
+* With `p = 0.61`, this is the weakest correlation among all measures.
+
+### Conclusion
+
+Overall, it seems that measures can be put into two buckets:
+* **Movement Bucket**: Step Count and Stand Time (`p = 0.89`)
+* **Activity Bucket**: Active Energy and Exercise Time (`p = 0.80`)
+> Correlations between these buckets are lower.
+
+> [!NOTE]
+>
+> I consider Exercise Time to be a different category of metric vs the others. Here's why.
+>
+> Exercise Time is a count of minutes when the heart rate was elevated vs baseline. This could be `110 bpm` during a walk or `180 bpm` during heavy cardio. Both get counted as an "Exercise Minute".
+>
+> All other measures are purely additive: A calorie burned is a calorie burned, a step walked is a step walked, and a minute spent standing is a minute spent standing. There is no ambiguity about these measures.
+>
+> For this reason, I will also ignore Exercise Time as a metric in further analysis.
+>
+> That leaves us with three measures: Active Energy, Step Count and Stand Time.
 
 ## Dimensionality Reduction
 
-(TODO)
+With our set of measures reduced to 3, let us now use Pricipal Component Analysis to see how much further we can reduce this list.
 
-## The Most Important Metric
+After rescaling the data and removing outliers, the following variance is retained along principal axes:
+* Axis 1: `0.7967`
+* Axis 2: `0.1373`
+* Axis 3: `0.0660`
 
-(TODO)
+This gives us `93.4%` retained variance along the two principal axes.
+
+> If you don't know what any of this means, relax. Just know that `93.4%` of all "information" in the data has been retained along two dimensions, and that remaining information is shown in the graphs below.
+
+<details><summary> About these Variance Graphs </summary><br>
+
+  * Just like before, these are scatter plots with each day represented as one point.
+  * All three graphs are the same, with the data points color-coded by 5 buckets of one measure at a time.
+
+</details>
+
+<details><summary> Principal Component Analysis </summary><br>
+
+  * <details><summary> Bucketed by Active Energy  </summary><br>
+      <img src="images/scatter/pca/DAILY_ActiveEnergyBurned.png" width = "100%">
+    </details>
+  * <details><summary> Bucketed by Step Count  </summary><br>
+      <img src="images/scatter/pca/DAILY_StepCount.png" width = "100%">
+    </details>
+  * <details><summary> Bucketed by Stand Time  </summary><br>
+      <img src="images/scatter/pca/DAILY_AppleStandTime.png" width = "100%">
+    </details>
+</details>
+
+### Observations
+
+* Active Energy almost perfectly separates days into buckets.
+* While the other two measures also separate days by buckets, the buckets overlap by quite a lot.
+
+Active Energy therefore by itself explains most of the variance in the data.
+
+In other words, the Active Energy spent in each day is highly indicative of the "overall fitness effort" for that day, and two days with similar Active Energy numbers are likely to have been days with very similar effort.
+
+## The Second "WOW" Moment
+
+The analysis in this section makes it clear that of all the measures the Apple Watch makes available, the only one that really needs to be tracked and maintained is the amount of calories burnt through activity in a day (or the outermost "red ring").
+
+> [!NOTE]
+>
+> Active Energy, as shown by Apple Watch, is only a calculated estimate based on several other measured metrics. However, in terms of all measures visible to you as a user, it is the best one to track to get a sense of your "overall fitness effort" for each day (without the need to look at other data).
 
 ---
+
+# Aggregate Metrics
+
+(TODO)
