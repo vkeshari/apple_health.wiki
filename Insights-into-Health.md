@@ -635,7 +635,7 @@ This is the first time we are looking at aggregate metrics for additive measures
       <img src="images/hist/DAILY_ActiveEnergyBurned_20210101_20260101.png" width = "100%">
     </details>
   * <details><summary> Active Energy (weekly) </summary><br>
-      <img src="images/aggregate/averages/WEEKLY_ActiveEnergyBurned_20210101_20260101.png" width = "100%">
+      <img src="images/aggregate/averages/WEEKLY_ActiveEnergyBurned_20210104_20260105.png" width = "100%">
     </details>
   * <details><summary> Active Energy (monthly) </summary><br>
       <img src="images/aggregate/averages/MONTHLY_ActiveEnergyBurned_20210101_20260101.png" width = "100%">
