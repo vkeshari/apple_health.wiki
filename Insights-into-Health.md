@@ -476,7 +476,7 @@ In the next section, we will dive deeper into these observed similarities.
 Let's start with the obvious: Of course Step Count and Distance Walked are highly correlated.
 
 <details><summary> Correlation: Step Count vs Distance </summary><br>
-  <img src="images/comparison/corr/DAILY_0_StepCount_DistanceWalkingRunning.png" width = "100%">
+  <img src="images/scatter/corr/DAILY_0_StepCount_DistanceWalkingRunning.png" width = "100%">
 </details>
 
 **Observations**
@@ -550,9 +550,9 @@ Overall, it seems that measures can be put into two buckets:
 >
 > I consider Exercise Time to be a different category of metric vs the others. Here's why.
 >
-> Exercise Time is a count of minutes when the heart rate was elevated vs baseline. This could be `110 bpm` during a walk or `180 bpm` during heavy cardio. Both get counted as an "Exercise Minute".
+> Exercise Time is a count of minutes when the heart rate was elevated vs baseline. This could be `110 bpm` during a walk or `180 bpm` during heavy cardio. Both get counted as an "Exercise Minute". It is therefore an "indicative" measure.
 >
-> All other measures are purely additive: A calorie burned is a calorie burned, a step walked is a step walked, and a minute spent standing is a minute spent standing. There is no ambiguity about these measures.
+> All other measures are additive: A calorie burned (measured or estimated) is a calorie burned, a step walked is a step walked, and a minute spent standing is a minute spent standing. There is no ambiguity about these measures.
 >
 > For this reason, I will also ignore Exercise Time as a metric in further analysis.
 >
@@ -563,9 +563,9 @@ Overall, it seems that measures can be put into two buckets:
 With our set of measures reduced to 3, let us now use Pricipal Component Analysis to see how much further we can reduce this list.
 
 After rescaling the data and removing outliers, the following variance is retained along principal axes:
-* Axis 1: `0.7967`
-* Axis 2: `0.1373`
-* Axis 3: `0.0660`
+* Component 1: `0.7967`
+* Component 2: `0.1373`
+* Component 3: `0.0660`
 
 This gives us `93.4%` retained variance along the two principal axes.
 
@@ -578,7 +578,7 @@ This gives us `93.4%` retained variance along the two principal axes.
 
 </details>
 
-<details><summary> Principal Component Analysis </summary><br>
+<details><summary> Principal Component Analysis of Measures </summary><br>
 
   * <details><summary> Bucketed by Active Energy  </summary><br>
       <img src="images/scatter/pca/DAILY_ActiveEnergyBurned.png" width = "100%">
@@ -602,14 +602,181 @@ In other words, the Active Energy spent in each day is highly indicative of the 
 
 ## The Second "WOW" Moment
 
-The analysis in this section makes it clear that of all the measures the Apple Watch makes available, the only one that really needs to be tracked and maintained is the amount of calories burnt through activity in a day (or the outermost "red ring").
+The analysis in this section makes it clear that of all the measures the Apple Watch makes available, the only one that needs to be tracked and maintained is the amount of calories burnt through activity in a day (or the outermost "red ring").
 
 > [!NOTE]
 >
-> Active Energy, as shown by Apple Watch, is only a calculated estimate based on several other measured metrics. However, in terms of all measures visible to you as a user, it is the best one to track to get a sense of your "overall fitness effort" for each day (without the need to look at other data).
+> Active Energy, as shown by Apple Watch, is only a calculated estimate based on several other measured metrics (including Step Count and Stand Minutes). It is therefore a derived measure.
+>
+> However, in terms of all measures visible to you as a user, it is the best one to track to get a sense of your "overall fitness effort" for each day and to make comparisons between days (without the need to look at other data).
 
 ---
 
 # Aggregate Metrics
 
-(TODO)
+So far, we have only looked at Daily Values of additive measures. Now let us look at aggregated values at various levels of aggregation.
+
+We will only look at Active Energy in this section (as per results seen above).
+
+## Weekly and Monthly Averages
+
+This is the first time we are looking at aggregate metrics for additive measures, so let's note the following:
+* Each aggregate value is the average Daily Value over that period.
+  * There are 261 Weekly Average Values corresponding to 1826 Daily Values in respective weeks.
+  * There are 60 Monthly Average Values corresponding to 1826 Daily Values in respective months.
+
+> The graph for Daily Values is shown here again for comparison. This is the same graph seen earlier.
+>
+> The distribution of buckets (x-axis) on each graph is the same for comparison.
+
+<details><summary> Active Energy </summary><br>
+
+  * <details><summary> Active Energy (daily) </summary><br>
+      <img src="images/hist/DAILY_ActiveEnergyBurned_20210101_20260101.png" width = "100%">
+    </details>
+  * <details><summary> Active Energy (weekly) </summary><br>
+      <img src="images/aggregate/averages/WEEKLY_ActiveEnergyBurned_20210101_20260101.png" width = "100%">
+    </details>
+  * <details><summary> Active Energy (monthly) </summary><br>
+      <img src="images/aggregate/averages/MONTHLY_ActiveEnergyBurned_20210101_20260101.png" width = "100%">
+    </details>
+</details>
+
+### Observations
+
+* The average in all graphs is the same (`1065` or `1066`), as expected.
+* Aggregate values lesser spread than Daily Values:
+  * Daily Values have a standard deviation of `295`.
+  * Weekly Average Values have a standard deviation of `159`.
+  * Monthly Average Values have a standard deviation of `105`.
+* The longer we make the aggregation period, the more outlier buckets in the long tail are empty.
+  * Daily Values spread beyond `2400` up to `3456`.
+  * Weekly Average Values have a much smaller tail.
+    * The Weekly Average Values are above `1500` in only 7 weeks.
+    * The maximum Weekly Average Value is only `1689`, less than half the maximum Daily Value.
+  * Monthly Average Values show no outliers at all.
+    * The maximum Monthly Average Value is only `1439`.
+
+> While the lesser spread in larger aggregation intervals is largely due to the Law of Large Numbers, to see no large outliers in Weekly Average Values even during weeks when every day was spent hiking is interesting.
+
+All this data indicates that there is a "corrective" measure in place. High Daily Values are compensated for with low Daily Values, and often within the same week.
+
+### Most Active Weeks
+
+I burned more than `1550` average daily calories in the following 5 weeks.
+
+| Date | Calories | Distance (km) | # Floors | Stand Mins. | Notes |
+| --: | --: | --: | --: | --: | :-- |
+| `2024-11-#` | **`1684`** | `22.2` | `61` | `363` | Hiking in **Taiwan** |
+| `2025-01-#` | **`1628`** | `17.9` | `6` | `346` | Walking in **Phuket, Thailand** |
+| `2024-11-#` | **`1586`** | `18.5` | `132` | `340` | Hiking in **Hong Kong** |
+| `2023-08-#` | **`1563`** | `14.8` | `99` | `299` | Hiking in **Switzerland** |
+| `2023-08-#` | **`1556`** | `15.2` | `41` | `311` | Hiking in **Switzerland** |
+
+**Observations**
+
+Some interesting things to note here vs the Most Active Days list seen earlier.
+* The top weekly averages for both Active Energy and Stand Minutes are very close to each other.
+* The fourth and fifth weeks were back-to-back hiking weeks in Switzerland.
+* The second week on this list looks out of place compared to the first and third weeks:
+  * The number of floors and distance are both lower than the first and third weeks.
+  * Most of the activity involved walking instead of hiking.
+  * In spite of these, the average number of calories is similar to the others.
+  > I spent this week on Phuket Island in Thailand. Points of interest in Phuket are spread out, traffic is bad and public transit is non-existent, so I just ended up walking everywhere except for the longest travels between towns.
+
+Why was Active Energy higher than expected for that one week in Phuket?
+
+The answer is **Body Mass**: While I weighed `75.2 kg` and `76.6 kg` respectively in the first and third weeks on this list (both in November 2024), I was `81.7 kg` by the time I was in Phuket two months later (in January 2025).
+
+> That's how good the food in East Asia is, and I'm only human.
+
+In other words, it takes more effort (and hence burns more calories) to move a larger body mass.
+
+## Yearly Averages
+
+Since there are only 5 total years, let's look at yearly data not as averaged Yearly Values, but as Daily Values bucketed by calendar year.
+* Daily Values from each year are color-coded.
+
+> The graph for Daily Values is shown here again for comparison. This is the same graph seen earlier.
+
+<details><summary> Active Energy: Split by Calendar Year </summary><br>
+
+  * <details><summary> Active Energy (daily) </summary><br>
+      <img src="images/hist/DAILY_ActiveEnergyBurned_20210101_20260101.png" width = "100%">
+    </details>
+  * <details><summary> Active Energy (daily, by year) </summary><br>
+      <img src="images/aggregate/splits/BY_YEAR_5_DAILY_ActiveEnergyBurned_20210101_20260101.png" width = "100%">
+    </details>
+</details>
+
+### Observations
+
+* The two graphs look very similar in shape.
+  > While there are some differences in heights of each bucket between years, they show a similar trend.
+  * The right-skewed log-normal distribution of Daily Values is seen even when data is split by years.
+* The average values for each year (shown as dotted lines) is almost exactly the same.
+
+We noticed a possible "corrective" measure in the weekly and monthly graphs above, but it shows very prominently in the yearly graph here.
+
+Over the course of one year, the average number of calories burned daily (with a small margin of error) is the same.
+
+## Random Splits
+
+We split Daily Values by year above, but what if we split them randomly into 5 buckets? What if we split them into 10 buckets?
+
+Will we see the same "corrective" measure in place even when Daily Values are split randomly?
+
+> Note that Daily Values are split into buckets completely at random.
+
+<details><summary> Active Energy: Split Randomly </summary><br>
+
+  * <details><summary> Active Energy (daily, 5 buckets) </summary><br>
+      <img src="images/aggregate/splits/RANDOMLY_5_DAILY_ActiveEnergyBurned_20210101_20260101.png" width = "100%">
+    </details>
+  * <details><summary> Active Energy (daily, 10 buckets) </summary><br>
+      <img src="images/aggregate/splits/RANDOMLY_10_DAILY_ActiveEnergyBurned_20210101_20260101.png" width = "100%">
+    </details>
+</details>
+
+### Observations
+
+* Even when Daily Values are split randomly into 5 or 10 buckets, the average values continue to be almost overlapping, showing even more consistency than when we split data by calendar year.
+
+## The Third (and biggest) WOW Moment
+
+While Daily Values of Active Energy burned show a right-skewed log-normal distribution, when the data is randomly split into buckets the average of each of these buckets is almost the same.
+
+In other words, my body (and likely yours too) has a built-in "budget" for how many calories it can spend each day, and using some kind of self-corrective mechanism it is able to ensure that only that many calories are burned on average.
+
+**This is a shocking result!**
+
+> [!IMPORTANT]
+>
+> You may be wondering if the consistency in these averages might be due to a consistent lifestyle and a stable daily schedule. In case the sections above haven't made it clear already, my life has been anything but stable in the last 5 years.
+>
+> In the last 5 years I have spent:
+> * Two and half years living in San Francisco:
+>   * 12 months working from home,
+>   * 10 months commuting 2-3 hours for 3 days a week to work,
+>   * 8 months without a 9-5 job.
+> * 3 months traveling through 16 cities in Europe, living in hotels.
+> * 4 weeks hiking in Scotland and Switzerland.
+> * 4 months living a serviced apartment in London.
+> * 6 weeks hiking in East Asia.
+> * 6 months living in serviced apartments in South-east Asia.
+> * 15 months living in Bengaluru, India:
+>   * 8 months living in a serviced apartment,
+>   * 7 months living in a rented apartment.
+>
+> During this time, my weight has changed frequently: As low as `75 kg` and as high as `89 kg`.
+>
+> In addition to walking and hiking, my daily workouts have included light and heavy sessions of weight-lifting, elliptical, HIIT, swimming, yoga and muay thai boxing - each in large enough numbers to be of significance.
+>
+> And yet somehow, by some strange magic, the number of calories burnt daily has stayed almost exactly the same when averaged over long periods, and even when averaged over random splits.
+>
+> **WOW!**
+>
+> > As it turns out, this phenomenon has already been studied in scientific literature as the Constrained Total Energy Expenditure model. However, to see it apply so consistently over 5 years and despite frequent travel and large-scale lifestyle changes is surprising.
+
+---
+
