@@ -759,14 +759,14 @@ In other words, my body (and likely yours too) has a built-in "budget" for how m
 >   * 12 months working from home,
 >   * 10 months commuting 2-3 hours for 3 days a week to work,
 >   * 8 months without a 9-5 job.
-> * 3 months traveling through 16 cities in Europe, living in hotels.
-> * 4 weeks hiking in Scotland and Switzerland.
-> * 4 months living a serviced apartment in London.
-> * 6 weeks hiking in East Asia.
-> * 6 months living in serviced apartments in South-east Asia.
 > * 15 months living in Bengaluru, India:
 >   * 8 months living in a serviced apartment,
 >   * 7 months living in a rented apartment.
+> * 6 months living in serviced apartments in South-east Asia.
+> * 4 months living a serviced apartment in London.
+> * 3 months traveling through Europe, living in hotels.
+> * 6 weeks hiking in East Asia.
+> * 4 weeks hiking in Europe.
 >
 > During this time, my weight has changed frequently: As low as `75 kg` and as high as `89 kg`.
 >
