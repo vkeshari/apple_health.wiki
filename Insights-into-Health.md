@@ -239,8 +239,8 @@ For Additive measures (count-type data), we will use a histogram.
 <details><summary> About these Histograms </summary><br>
 
   Histograms show the distribution of count-type data over the entire time period.
-  * On the horizontal axis is the relevant metric, with daily values grouped into buckets.
-  * On the vertical axis is the number of days (during the 5-year period) when the relevant metric was in each bucket.
+  * On the horizontal axis is the relevant metric, with daily values grouped into bins.
+  * On the vertical axis is the number of days (during the 5-year period) when the relevant metric was in each bin.
 
   The following data is also shown:
   * The overall `average` value as a broken vertical line.
@@ -272,9 +272,9 @@ For Additive measures (count-type data), we will use a histogram.
 
 * The data resembles a right-skewed log-normal distribution with a characteristic long tail.
 * On a "typical day", I burned between `840 - 900` calories.
-  > This is the mode of the distribution (the tallest bucket).
+  > This is the mode of the distribution (the tallest bin).
   >
-  > In fact, the three tallest buckets together (`780 - 960`) account for about 1/3rd of all days.
+  > In fact, the three tallest bins together (`780 - 960`) account for about 1/3rd of all days.
 * The median (`p50`) is at `989` calories.
   > In other words, I burned more than `989` calories on half the days.
 * The average is `1065` calories, clearly skewed higher than both mode and median due to the long tail.
@@ -303,7 +303,7 @@ For Additive measures (count-type data), we will use a histogram.
 * The graphs for Number of Steps and Distance look almost the same (because of course they do).
   * Of particular note is just how similar these graphs look to the Active Energy graph above, showing the same right-skewed log-normal distribution with a characteristic long tail.
   * One difference vs that graph is that there is not a clear "central" mode. Instead there are two peaks with a dip in the middle.
-    > Most of the days in the lower (left) buckets are from the time I spent in Bengaluru (reason discussed earlier).
+    > Most of the days in the lower (left) bins are from the time I spent in Bengaluru (reason discussed earlier).
 
 **Distance (km):**
 
@@ -340,7 +340,7 @@ For Additive measures (count-type data), we will use a histogram.
 
 ### Observations
 
-* This is the only graph that does not resemble the others. The distribution here is close to an exponential distribution (assuming the smallest bucket might have 183 more days).
+* This is the only graph that does not resemble the others. The distribution here is close to an exponential distribution (assuming the leftmost bin might have 183 more days).
 * The tail is **really** long. Values become so dispersed that a total of 28 days overflow to the right (values `>= 90` floors).
 * On 10% of days (`p90`), I climbed more than 30 floors.
 * On 5% of days (`p95`), I climbed more than 40 floors.
@@ -574,27 +574,27 @@ This gives us `93.4%` retained variance along the two principal axes.
 <details><summary> About these Variance Graphs </summary><br>
 
   * Just like before, these are scatter plots with each day represented as one point.
-  * All three graphs are the same, with the data points color-coded by 5 buckets of one measure at a time.
+  * All three graphs are the same, with the data points color-coded by 5 bins of one measure at a time.
 
 </details>
 
 <details><summary> Principal Component Analysis of Measures </summary><br>
 
-  * <details><summary> Bucketed by Active Energy  </summary><br>
+  * <details><summary> Grouped by Active Energy Bins </summary><br>
       <img src="images/scatter/pca/DAILY_ActiveEnergyBurned.png" width = "100%">
     </details>
-  * <details><summary> Bucketed by Step Count  </summary><br>
+  * <details><summary> Grouped by Step Count Bins </summary><br>
       <img src="images/scatter/pca/DAILY_StepCount.png" width = "100%">
     </details>
-  * <details><summary> Bucketed by Stand Time  </summary><br>
+  * <details><summary> Grouped by Stand Time Bins </summary><br>
       <img src="images/scatter/pca/DAILY_AppleStandTime.png" width = "100%">
     </details>
 </details>
 
 ### Observations
 
-* Active Energy almost perfectly separates days into buckets.
-* While the other two measures also separate days by buckets, the buckets overlap by quite a lot.
+* Active Energy almost perfectly separates days into bins.
+* While the other two measures also separate days by bins, the bins overlap by quite a lot.
 
 Active Energy therefore by itself explains most of the variance in the data.
 
@@ -627,7 +627,7 @@ This is the first time we are looking at aggregate metrics for additive measures
 
 > The graph for Daily Values is shown here again for comparison. This is the same graph seen earlier.
 >
-> The distribution of buckets (x-axis) on each graph is the same for comparison.
+> The distribution of bins (x-axis) on each graph is the same for comparison.
 
 <details><summary> Active Energy </summary><br>
 
@@ -649,7 +649,7 @@ This is the first time we are looking at aggregate metrics for additive measures
   * Daily Values have a standard deviation of `295`.
   * Weekly Average Values have a standard deviation of `159`.
   * Monthly Average Values have a standard deviation of `105`.
-* The longer we make the aggregation period, the more outlier buckets in the long tail are empty.
+* The longer we make the aggregation period, the more outlier bins in the long tail are empty.
   * Daily Values spread beyond `2400` up to `3456`.
   * Weekly Average Values have a much smaller tail.
     * The Weekly Average Values are above `1500` in only 7 weeks.
@@ -694,7 +694,7 @@ In other words, it takes more effort (and hence burns more calories) to move a l
 
 ## Yearly Averages
 
-Since there are only 5 total years, let's look at yearly data not as averaged Yearly Values, but as Daily Values bucketed by calendar year.
+Since there are only 5 total years, let's look at yearly data not as averaged Yearly Values, but as Daily Values split by calendar year.
 * Daily Values from each year are color-coded.
 
 > The graph for Daily Values is shown here again for comparison. This is the same graph seen earlier.
@@ -712,7 +712,7 @@ Since there are only 5 total years, let's look at yearly data not as averaged Ye
 ### Observations
 
 * The two graphs look very similar in shape.
-  > While there are some differences in heights of each bucket between years, they show a similar trend.
+  > While there are some differences in the heights of each bin between years, they show a similar trend.
   * The right-skewed log-normal distribution of Daily Values is seen even when data is split by years.
 * The average values for each year (shown as dotted lines) is almost exactly the same.
 
@@ -722,31 +722,31 @@ Over the course of one year, the average number of calories burned daily (with a
 
 ## Random Splits
 
-We split Daily Values by year above, but what if we split them randomly into 5 buckets? What if we split them into 10 buckets?
+We split Daily Values by year above, but what if we split them randomly into 5 bins? What if we split them into 10 bins?
 
 Will we see the same "corrective" measure in place even when Daily Values are split randomly?
 
-> Note that Daily Values are split into buckets completely at random.
+> Note that Daily Values are split into bins completely at random.
 
 <details><summary> Active Energy: Split Randomly </summary><br>
 
-  * <details><summary> Active Energy (daily, 5 buckets) </summary><br>
+  * <details><summary> Active Energy (daily, 5 bins) </summary><br>
       <img src="images/aggregate/splits/RANDOMLY_5_DAILY_ActiveEnergyBurned_20210101_20260101.png" width = "100%">
     </details>
-  * <details><summary> Active Energy (daily, 10 buckets) </summary><br>
+  * <details><summary> Active Energy (daily, 10 bins) </summary><br>
       <img src="images/aggregate/splits/RANDOMLY_10_DAILY_ActiveEnergyBurned_20210101_20260101.png" width = "100%">
     </details>
 </details>
 
 ### Observations
 
-* Even when Daily Values are split randomly into 5 or 10 buckets, the average values continue to be almost overlapping, showing even more consistency than when we split data by calendar year.
+* Even when Daily Values are split randomly into 5 or 10 bins, the average values continue to be almost overlapping, showing even more consistency than when we split data by calendar year.
 
 ## The Third (and biggest) WOW Moment
 
-While Daily Values of Active Energy burned show a right-skewed log-normal distribution, when the data is randomly split into buckets the average of each of these buckets is almost the same.
+While Daily Values of Active Energy burned show a right-skewed log-normal distribution, when the data is randomly split into bins the average of each of these bins is almost the same.
 
-In other words, my body (and likely yours too) has a built-in "budget" for how many calories it can spend each day, and using some kind of self-corrective mechanism it is able to ensure that only that many calories are burned on average.
+In other words, my body (and likely yours too) has a built-in "activity budget" for how many calories it can spend each day, and using some kind of self-corrective mechanism it is able to ensure that only that many calories are burned on average.
 
 **This is a shocking result!**
 
@@ -779,4 +779,79 @@ In other words, my body (and likely yours too) has a built-in "budget" for how m
 > > As it turns out, this phenomenon has already been studied in scientific literature as the Constrained Total Energy Expenditure model. However, to see it apply so consistently over 5 years and despite frequent travel and large-scale lifestyle changes is surprising.
 
 ---
+
+# Tracking Over Time
+
+## Splits
+
+In the previous section we noted that the average Active Energy remains consistent even when the dataset is split randomly into 5 or 10 bins.
+
+We now ask the question: How many splits can we make, or how many days should each split have, to maintain this consistency in average Active Energy?
+
+<details><summary> About this figure </summary><br>
+
+  * On the x-axis is the number of random splits (among 1862 Daily Values)
+    * The resulting number of days in each bin at some key intervals are marked as dashed vertical lines (e.g. YEARLY or QUARTERLY).
+      > For example, when there are 20 splits in 5 years of data, the resulting bins each have the same number of Daily Values as one quarter.
+  * On the y-axis is Active Energy
+    * In the middle is the overall average value shown as a solid line
+    * Values +/- 5% vs the average value are also shown as solid lines
+  * For each value of number of splits on the x-axis:
+    * Bars show the of the middle 90%, 80% and 50% per-bin averages when that many splits are made.
+    * Individual points show outliers (per-bin averages outside of the middle 90%).
+    * All data is averaged over 20 independent runs.
+</details>
+
+We are looking for the largest possible number of splits (or the shortest possible periods) for which the middle 90% of per-bin averages stays within 5% of the overall average.
+
+<details><summary> Active Energy: Per-bin Averages by splits </summary><br>
+  <img src="images/aggregate/tuning/TUNING_20_1_60_ActiveEnergyBurned.png" width = "100%">
+</details>
+
+### Observations
+* The smallest intervals to contain the largest range of per-bin averages are as follows.
+  * 4-month intervals (15 splits): All per-bin averages fall within 5% of the overall average.
+  * 3-month intervals (20 splits): The middle 90% of per-bin averages remain within the 5% threshold.
+  * 2-month intervals (30 splits): Only the middle 80% remain within the threshold.
+
+Consequently, 3-month (quarterly) bins represent the optimal window for maintaining statistical consistency.
+
+### Other Additive Measures
+
+For comparison, let us also look at how consistent per-bin averages are for other additive metrics.
+
+> Note that Active Energy is shown again here for comparison. It is the same graph as above.
+
+<details><summary> Per-bin Averages by splits </summary><br>
+
+  * <details><summary> Active Energy </summary><br>
+      <img src="images/aggregate/tuning/TUNING_20_1_60_ActiveEnergyBurned.png" width = "100%">
+    </details>
+  * <details><summary> Step Count </summary><br>
+      <img src="images/aggregate/tuning/TUNING_20_1_60_StepCount.png" width = "100%">
+    </details>
+  * <details><summary> Stand Time </summary><br>
+      <img src="images/aggregate/tuning/TUNING_20_1_60_AppleStandTime.png" width = "100%">
+    </details>
+  * <details><summary> Exercise Time </summary><br>
+      <img src="images/aggregate/tuning/TUNING_20_1_60_AppleExerciseTime.png" width = "100%">
+    </details>
+</details>
+
+**Observations**
+
+* Stand Time has similar consistency to Active Energy
+* Step Count is less consistent, showing wider variance in per-bin averages
+* Exercise Time is the least consistent. It does not show consistency in per-bin averages even for bins as large as 6 months.
+  > This validates our earlier exclusion of this measure from our analysis.
+
+### Conclusion
+
+* Active Energy averages converge to within 5% of "activity budget" over quarterly (90 days) or longer periods.
+* Stand Time averages also converge similarly over quarterly periods, indicating that there is similar "stand budget".
+  > As we have seen before, Daily Values for Active Energy and Stand Time have a linear correlation coefficient of `0.80`, indicating that Stand Time is a second measure to track over time.
+
+## Moving Averages
+
+(TODO)
 
