@@ -602,13 +602,15 @@ In other words, the Active Energy spent in each day is highly indicative of the 
 
 ## The Second "WOW" Moment
 
-The analysis in this section makes it clear that of all the measures the Apple Watch makes available, the only one that needs to be tracked and maintained is the amount of calories burnt through activity in a day (or the outermost "red ring").
+The analysis in this section makes it clear that of all the measures the Apple Watch makes available, the only one that needs to be tracked and maintained over time is the amount of calories burnt through activity in a day (or the outermost "red ring").
+
+All other measures have enough correlation to Active Energy to make tracking them redundant.
 
 > [!NOTE]
 >
 > Active Energy, as shown by Apple Watch, is only a calculated estimate based on several other measured metrics (including Step Count and Stand Minutes). It is therefore a derived measure.
 >
-> However, we have shown the following: Of all the measures visible to you as a user, Active Energy is the best one to track to get a sense of your "overall fitness effort" for each day and to make comparisons between days (without the need to look at all the other data).
+> However, of all the measures visible to you as a user, Active Energy is the best one to track to get a sense of your "overall fitness effort" for each day and to make comparisons between days (without the need to look at any other measure).
 
 ---
 
@@ -776,7 +778,7 @@ In other words, my body (and likely yours too) has a built-in "activity budget" 
 >
 > **WOW!**
 >
-> > As it turns out, a similar phenomenon has already been studied in scientific literature as the Constrained Total Energy Expenditure model. However, to see an energy constraint apply so consistently over 5 years and despite frequent travel and large-scale lifestyle changes is very surprising.
+> > As it turns out, a similar phenomenon has already been studied in scientific literature as the Constrained Total Energy Expenditure model. However, to see an energy constraint apply so consistently over 5 years and despite frequent travel and large-scale lifestyle changes is indeed very surprising.
 
 ---
 
@@ -855,13 +857,13 @@ For comparison, let us also look at how consistent per-bin averages are for othe
 
 So far we have only looked at consistency in averages by splitting the dataset randomly into groups. Now let us look at moving averages to see if this consistency in averages is also maintained in rolling windows.
 
-> Moving averages are a more practical way of tracking long-term health than random splits over time.
+> Moving averages are a more practical way of tracking ongoing long-term health than random splits over time.
 
 ### Active Energy
 
 <details><summary> About this figure </summary><br>
 
-  * On the x-axis is the time
+  * On the x-axis is time
     > Note that the graphs begin at the start of 2022 instead of 2021. This is to allow the one-year and rolling averages to "burn-in" with at least one year of data.
     >
     > The resulting graphs therefore only show a four year period.
@@ -884,20 +886,20 @@ So far we have only looked at consistency in averages by splitting the dataset r
 * The one-year (52 week) moving average never deviates outside of +/- 5% of the overall average, with an RMS error of only `18.99` cal/day vs Rolling Average.
   > This is in agreement with the consistency in per-year and randomly split averages we saw before.
 * The six-month (26 week) moving average also stays within +/- 10% of the overall average, with a ~2.4x higher RMS error of `45.34` cal/day vs Rolling Average.
-  > The ~2.4x increase in RMS error vs 2x decrease in time period shows that it is less consistent than expected vs 52-week average.
 * The quarterly (13 week) moving average shows a more interesting trend.
+  * The RMS error of quarterly averages is `71.29` cal/day, which is 3.75x of that for yearly average.
   * At times, the quarterly average can deviate by quite a lot above the overall average (up to +25%), but it deviates a lot less below the overall average (rarely below -10%).
   * There are two peaks: One in 2023 and another in 2024.
     > The first was 90 days traveling through Europe including hiking in Scotland, Austria and Switzerland.
     >
-    > The second was a 4-week hiking trip to Taiwan and Hong Kong, followed by 60+ days exploring south-east Asia.
+    > The second was a 4-week hiking trip to Taiwan and Hong Kong, followed by 60+ days exploring South-east Asia.
     >
-    > I was more active than usual during both of these ~90 day periods.
+    > I was more active than usual during both of these periods.
   * Each time the quarterly average goes above the overall average (most prominently seen in the two peaks above), it gets "pulled down" to below the overall average for some time so that the longer-term (half-yearly and yearly) averages maintain their consistency.
     > This is the corrective action we have noticed before.
     > > Note that it isn't just the daily values that are lower during the "pull down" period, it is the entire quarterly moving average that shows a rapid decline after a rapid ascent. In other words, the large stacking increases in daily values during the ascent is countered by large stacking declines in daily activity during the descent.
   * On both occasions when the quarterly average has significantly exceeded the overall average, it has only stayed there for about 90 days before it gets "pulled down" again.
-  * The RMS error of quarterly averages is `71.29` cal/day, which is 3.75x of that for yearly average.
+    > This was inspite of my best effort to do as much as I can every day. Trhough various measures (physical and/or mental), my body simply would not let me indulge in more activity during these periods of decline. It almost works like magic.
 
 These observations show that it is possible to temporarily exceed the average "activity budget" for short periods of time (up to 3 months), but the increase in activity will always be compensated for in the next few months to bring the overall average back to where it was before.
 
@@ -908,14 +910,14 @@ These observations show that it is possible to temporarily exceed the average "a
 We noticed above that Stand Time shows similar consistency to Active Energy when split randomly into groups of varying sizes, and it might be a second metric to track over time. Now let us see if moving averages for Stand Time show a similar pattern to Active Energy.
 
 <details><summary> Stand Time: Moving Averages </summary><br>
-  <img src="images/overtime/movingavg/MOVINGAVG_True_ActiveEnergyBurned_13_26_52.png" width = "100%">
+  <img src="images/overtime/movingavg/MOVINGAVG_True_AppleStandTime_13_26_52.png" width = "100%">
 </details>
 
 **Observations**
 
 * The half-yearly and quarterly moving averages show similar trends vs the yearly moving average, with the quarterly moving average showing short-term increases followed by corrective declines.
 * However, both the yearly and rolling averages show an overall long-term upward trend.
-  * The yearly moving average is growing by about `10` minutes/year.
+  * The yearly moving average has grown by about `~10` minutes/year.
 
 This shows that while there is a "Stand Budget" similar to the "Activity Budget" and any excess in Stand Time is compensated by a similar decline, it is possible to slowly improve this "Stand Budget" over time.
 
@@ -923,7 +925,7 @@ This shows that while there is a "Stand Budget" similar to the "Activity Budget"
 
 ## RMS Errors
 
-We observed RMS (root-mean-squared) errors, or deviations of moving averages from the rolling average, in the moving average graphs above. However, we only looked at moving averages for fixed time intervals (13, 26 and 52 weeks) in those graphs.
+We observed RMS (root-mean-squared) errors, or deviations of moving averages from the rolling average, in the graphs above. However, we only looked at moving averages for fixed time intervals (13, 26 and 52 weeks) in those graphs.
 
 Now, let us look at how RMS error for Active Energy changes as a function of the number of weeks the moving averages are calculated for.
 
@@ -936,8 +938,8 @@ Now, let us look at how RMS error for Active Energy changes as a function of the
   * On the x-axis is the number of weeks (1 week - 52 weeks) that the moving averages are calculated for.
     > Time periods corresponding to number of weeks at some key intervals are marked as dotted vertical lines for convenience (e.g. YEARLY or QUARTERLY).
   * On the y-axis is the RMS error
-    * The blue line shows RMS error for each moving average by number of weeks.
     > Some key percentages of the overall average value are shown as dotted horizontal lines for convenience.
+    * The blue line shows RMS error for each moving average by number of weeks.
 </details>
 
 <details><summary> Active Energy: RMS Error of Moving Averages </summary><br>
@@ -953,7 +955,7 @@ Now, let us look at how RMS error for Active Energy changes as a function of the
   * 10% for monthly moving average.
 * RMS error for quarterly moving average is about 7% vs Rolling Average.
 
-To measure a value for "Activity Budget" that is within 5% of the actual value, a moving average of at least 20-weeks should be tracked. For a much tighter 2% estimate, a one-year moving average should be tracked.
+We conclude that to measure a value for "Activity Budget" that is within 5% of the actual value, a moving average of at least 20-weeks should be tracked. For a much tighter 2% estimate, a one-year moving average should be taken into account.
 
 ---
 
