@@ -856,3 +856,106 @@ For comparison, let us also look at how consistent per-bin averages are for othe
 So far we have only looked at consistency in averages by splitting the dataset randomly into groups. Now let us look at moving averages to see if this consistency in averages is also maintained in rolling windows.
 
 > Moving averages are a more practical way of tracking long-term health than random splits over time.
+
+### Active Energy
+
+<details><summary> About this figure </summary><br>
+
+  * On the x-axis is the time
+    > Note that the graphs begin at the start of 2022 instead of 2021. This is to allow the one-year and rolling averages to "burn-in" with at least one year of data.
+    >
+    > The resulting graphs therefore only show a four year period.
+  * On the y-axis are Moving Averages of Active Energy
+    * Moving Averages are shown for rolling periods of 13, 26 and 52 weeks.
+      > These correspond to quarterly, half-yearly and yearly moving averages respectively.
+    * The overall average is shown as a solid line.
+    * 5% and 10% deviations around the overall average are also shown as (slightly thinner) solid lines.
+    * The Rolling Average is shown in blue.
+      > This is the overall average up to that point in time.
+  * The RMS (root-mean-square) error of values over four years vs the Rolling Average on each day are shown in the upper-left corner.
+</details>
+
+<details><summary> Active Energy: Moving Averages </summary><br>
+  <img src="images/overtime/movingavg/MOVINGAVG_True_ActiveEnergyBurned_13_26_52.png" width = "100%">
+</details>
+
+**Observations**
+
+* The one-year (52 week) moving average never deviates outside of +/- 5% of the overall average, with an RMS error of only `18.99` cal/day vs Rolling Average.
+  > This is in agreement with the consistency in per-year and randomly split averages we saw before.
+* The six-month (26 week) moving average also stays within +/- 10% of the overall average, with a ~2.4x higher RMS error of `45.34` cal/day vs Rolling Average.
+  > The ~2.4x increase in RMS error vs 2x decrease in time period shows that it is less consistent than expected vs 52-week average.
+* The quarterly (13 week) moving average shows a more interesting trend.
+  * At times, the quarterly average can deviate by quite a lot above the overall average (up to +25%), but it deviates a lot less below the overall average (rarely below -10%).
+  * There are two peaks: One in 2023 and another in 2024.
+    > The first was 90 days traveling through Europe including hiking in Scotland, Austria and Switzerland.
+    >
+    > The second was a 4-week hiking trip to Taiwan and Hong Kong, followed by 60+ days exploring south-east Asia.
+    >
+    > I was more active than usual during both of these ~90 day periods.
+  * Each time the quarterly average goes above the overall average (most prominently seen in the two peaks above), it gets "pulled down" to below the overall average for some time so that the longer-term (half-yearly and yearly) averages maintain their consistency.
+    > This is the corrective action we have noticed before.
+    > > Note that it isn't just the daily values that are lower during the "pull down" period, it is the entire quarterly moving average that shows a rapid decline after a rapid ascent. In other words, the large stacking increases in daily values during the ascent is countered by large stacking declines in daily activity during the descent.
+  * On both occasions when the quarterly average has significantly exceeded the overall average, it has only stayed there for about 90 days before it gets "pulled down" again.
+  * The RMS error of quarterly averages is `71.29` cal/day, which is 3.75x of that for yearly average.
+
+These observations show that it is possible to temporarily exceed the average "activity budget" for short periods of time (up to 3 months), but the increase in activity will always be compensated for in the next few months to bring the overall average back to where it was before.
+
+> In other words: Pushing myself too hard (more than what my body is capable of) does not improve my long-term health in any way. It merely creates a kind of loan that my body then starts collecting after about 90 days of excess activity.
+
+### Stand Time
+
+We noticed above that Stand Time shows similar consistency to Active Energy when split randomly into groups of varying sizes, and it might be a second metric to track over time. Now let us see if moving averages for Stand Time show a similar pattern to Active Energy.
+
+<details><summary> Stand Time: Moving Averages </summary><br>
+  <img src="images/overtime/movingavg/MOVINGAVG_True_ActiveEnergyBurned_13_26_52.png" width = "100%">
+</details>
+
+**Observations**
+
+* The half-yearly and quarterly moving averages show similar trends vs the yearly moving average, with the quarterly moving average showing short-term increases followed by corrective declines.
+* However, both the yearly and rolling averages show an overall long-term upward trend.
+  * The yearly moving average is growing by about `10` minutes/year.
+
+This shows that while there is a "Stand Budget" similar to the "Activity Budget" and any excess in Stand Time is compensated by a similar decline, it is possible to slowly improve this "Stand Budget" over time.
+
+> In other words: By consistently spending more and more time standing, I have been able to improve my body's capacity to stand for longer periods of time. However, this capacity can only improve by a small amount over time and any excesses are repaid as loans similar to Active Energy.
+
+## RMS Errors
+
+We observed RMS (root-mean-squared) errors, or deviations of moving averages from the rolling average, in the moving average graphs above. However, we only looked at moving averages for fixed time intervals (13, 26 and 52 weeks) in those graphs.
+
+Now, let us look at how RMS error for Active Energy changes as a function of the number of weeks the moving averages are calculated for.
+
+> We will only look at Active Energy here.
+
+<details><summary> About this figure </summary><br>
+
+  This is a simple line graph.
+
+  * On the x-axis is the number of weeks (1 week - 52 weeks) that the moving averages are calculated for.
+    > Time periods corresponding to number of weeks at some key intervals are marked as dotted vertical lines for convenience (e.g. YEARLY or QUARTERLY).
+  * On the y-axis is the RMS error
+    * The blue line shows RMS error for each moving average by number of weeks.
+    > Some key percentages of the overall average value are shown as dotted horizontal lines for convenience.
+</details>
+
+<details><summary> Active Energy: RMS Error of Moving Averages </summary><br>
+  <img src="images/overtime/rmserror/RMSERROR_True_ActiveEnergyBurned_1_52.png" width = "100%">
+</details>
+
+**Observations**
+
+* RMS error for yearly moving average is less than 2% vs Rolling Average.
+* RMS error vs Rolling Average is:
+  * 3% for 9-month moving average.
+  * 5% for 20-week moving average.
+  * 10% for monthly moving average.
+* RMS error for quarterly moving average is about 7% vs Rolling Average.
+
+To measure a value for "Activity Budget" that is within 5% of the actual value, a moving average of at least 20-weeks should be tracked. For a much tighter 2% estimate, a one-year moving average should be tracked.
+
+---
+
+# Key Findings and Takeaways
+
