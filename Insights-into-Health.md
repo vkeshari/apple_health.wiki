@@ -226,7 +226,7 @@ The data on heart health above makes one thing very clear:
 >
 > **The Takeaway**: It is often assumed that health is solely about exercise (running, lifting weights, fitness classes, etc.).
 >
-> This data provides **empirical proof** that **Regular Sleep** and a **Healthy Diet** are just as important for health as the workouts themselves.
+> This data provides **empirical proof** that **Regular Sleep** and a **Healthy Diet** are just as important for health as the workouts themselves. Focusing on these in addition to exercise can produce results comparable to professional athletes.
 
 ---
 
@@ -349,7 +349,7 @@ For Additive measures (count-type data), we will use a histogram.
   * More than `150` floors (height of Petronas Twin Towers) on 15 days.
   * More than `200` floors (height of Shanghai Tower) on 9 days.
   * More than `250` floors (almost the height of Burj Khalifa) on 5 days.
-* The most elevation gained in one day is a big outlier:
+* The most elevation gained in one day (`418` floors) is a big outlier:
   * This is 44% higher than the next value, the biggest single outlier among all measures.
   * It is also 26x of the mean and 38x of an "average day" (median).
     > A reminder about just how much of an "outlier" activity Hiking really is.
@@ -437,7 +437,7 @@ I climbed more than 250 floors hiking on the following 5 days.
 
 > The three biggest vertical climbs were all taller than Burj Khalifa (the tallest building in the World).
 
-> Note that these metrics are for the entire respective days (not just during the hikes).
+> Note that these metrics are for the full respective days (not just during the hikes).
 
 ## Surprising Similarity
 
@@ -541,10 +541,10 @@ Let's start with the obvious: Of course Step Count and Distance Walked are highl
 
 ### Conclusion
 
-Overall, it seems that measures can be put into two buckets:
-* **Movement Bucket**: Step Count and Stand Time (`p = 0.89`)
-* **Activity Bucket**: Active Energy and Exercise Time (`p = 0.80`)
-> Correlations between these buckets are lower.
+Overall, it seems that measures can be put into two groups:
+* **Movement Group**: Step Count and Stand Time (`p = 0.89`)
+* **Activity Group**: Active Energy and Exercise Time (`p = 0.80`)
+> Correlations between these groups are lower.
 
 > [!NOTE]
 >
@@ -608,7 +608,7 @@ The analysis in this section makes it clear that of all the measures the Apple W
 >
 > Active Energy, as shown by Apple Watch, is only a calculated estimate based on several other measured metrics (including Step Count and Stand Minutes). It is therefore a derived measure.
 >
-> However, in terms of all measures visible to you as a user, it is the best one to track to get a sense of your "overall fitness effort" for each day and to make comparisons between days (without the need to look at other data).
+> However, we have shown the following: Of all the measures visible to you as a user, Active Energy is the best one to track to get a sense of your "overall fitness effort" for each day and to make comparisons between days (without the need to look at all the other data).
 
 ---
 
@@ -645,7 +645,7 @@ This is the first time we are looking at aggregate metrics for additive measures
 ### Observations
 
 * The average in all graphs is the same (`1065` or `1066`), as expected.
-* Aggregate values lesser spread than Daily Values:
+* Aggregate values have lesser spread than Daily Values:
   * Daily Values have a standard deviation of `295`.
   * Weekly Average Values have a standard deviation of `159`.
   * Monthly Average Values have a standard deviation of `105`.
@@ -776,7 +776,7 @@ In other words, my body (and likely yours too) has a built-in "activity budget" 
 >
 > **WOW!**
 >
-> > As it turns out, this phenomenon has already been studied in scientific literature as the Constrained Total Energy Expenditure model. However, to see it apply so consistently over 5 years and despite frequent travel and large-scale lifestyle changes is surprising.
+> > As it turns out, a similar phenomenon has already been studied in scientific literature as the Constrained Total Energy Expenditure model. However, to see an energy constraint apply so consistently over 5 years and despite frequent travel and large-scale lifestyle changes is very surprising.
 
 ---
 
@@ -848,10 +848,11 @@ For comparison, let us also look at how consistent per-bin averages are for othe
 ### Conclusion
 
 * Active Energy averages converge to within 5% of "activity budget" over quarterly (90 days) or longer periods.
-* Stand Time averages also converge similarly over quarterly periods, indicating that there is similar "stand budget".
-  > As we have seen before, Daily Values for Active Energy and Stand Time have a linear correlation coefficient of `0.80`, indicating that Stand Time is a second measure to track over time.
+* Stand Time averages also converge similarly over quarterly periods, indicating that there is a similar "stand budget".
+  > As we have seen before, Daily Values for Active Energy and Stand Time have a linear correlation coefficient of `0.80`, indicating that Stand Time might be a second measure to track over time.
 
 ## Moving Averages
 
-(TODO)
+So far we have only looked at consistency in averages by splitting the dataset randomly into groups. Now let us look at moving averages to see if this consistency in averages is also maintained in rolling windows.
 
+> Moving averages are a more practical way of tracking long-term health than random splits over time.
