@@ -18,17 +18,11 @@ All data analyzed here was collected on my Apple Watch while I wore it:
 > To keep measurements as accurate as possible, I have taken the following precautions:
 >
 > * I have measured and updated my weight in the Apple Health app every morning (except when a weight scale wasn't available).
->   * This keeps calorie burn and `VO2 Max` estimates consistent with changes in my weight.
 > * I have gone on at least one outdoor walk longer than `1 km` every day.
->   * This calibrates sensors to measure arm-swing, stride-length and walking speed correctly.
->   * As steady-state exercise, this also calibrates baseline heart rate.
 > * I have recorded every workout, including every time I went on a non-trivial walk.
->   * This allows readings of second-by-second changes to heart-rate during exercise (Apple Watch only makes periodic background readings by default).
 > * I have worn it in the same place on my wrist on my left arm every time.
->   * This keeps estimated measurements outside of exercise consistent such as steps taken and distance walked.
->   * This also keeps the signal-to-noise ratio high by measuring blood in the same blood vessels every time.
 >
-> To the best of my understanding, this is the most I could have possibly done to get the most accurate measurements while also continuing to live a normal life working as a Software Engineer.
+> To the best of my understanding, this is the most I could have done to get the most accurate measurements from the device while also continuing to live a normal life working as a Software Engineer.
 >
 > Note that during this time, Apple released several software updates for the device, some of which may have changed the way sensor data is calibrated or interpreted. There is nothing I could have done about it. Additionally, I had to factory-reset my watch 3 times during this 5 year period to pair it with new phones, which may have caused similar inconsistencies. However, the precautions taken above would have reduced the temporary impact of these changes (if any) as much as possible.
 
@@ -421,7 +415,7 @@ I burned more than `2500` calories on the following 5 days.
 | `2023-08-##` | **`2650`** | `21.6` | `281` | `402` | Hike to **Matterhorn Base Camp** (`3260m`) in **Switzerland** |
 | `2024-11-##` | **`2518`** | `34.8` | `14` | `556` | Walking in **Taipei, Taiwan** |
 
-> Notice how none of these days involved going to the gym or lifting weights. The last one in Taipei didn't even involve going up any hills. A reminder that walking (and mobility in general) is the most sustainable form of exercise. More on this later.
+> Notice how none of these days involved going to the gym or lifting weights. The last one in Taipei didn't even involve going up any hills. A reminder that walking (and mobility in general) is the most sustainable form of exercise.
 
 ### Biggest Vertical Climbs
 
@@ -659,13 +653,15 @@ This is the first time we are looking at aggregate metrics for additive measures
   * Monthly Average Values show no outliers at all.
     * The maximum Monthly Average Value is only `1439`.
 
-> While the lesser spread in larger aggregation intervals is largely due to the Law of Large Numbers, to see no large outliers in Weekly Average Values even during weeks when every day was spent hiking is interesting.
+> While the lesser spread in larger aggregation intervals is largely due to the Law of Large Numbers, to see no large outliers in Weekly Average Values even during weeks when every day was spent hiking or navigating hills is interesting.
 
-All this data indicates that there is a "corrective" measure in place. High Daily Values are compensated for with low Daily Values, and often within the same week.
+All this data indicates that there is a "corrective measure" in place. High Daily Values are compensated for with low Daily Values, and often within the same week.
 
 ### Most Active Weeks
 
 I burned more than `1550` average daily calories in the following 5 weeks.
+
+> Note: All values in the table below are one-week daily averages.
 
 | Date | Calories | Distance (km) | # Floors | Stand Mins. | Notes |
 | --: | --: | --: | --: | --: | :-- |
@@ -684,15 +680,21 @@ Some interesting things to note here vs the Most Active Days list seen earlier.
   * The number of floors and distance are both lower than the first and third weeks.
   * Most of the activity involved walking instead of hiking.
   * In spite of these, the average number of calories is similar to the others.
-  > I spent this week on Phuket Island in Thailand. Points of interest in Phuket are spread out, traffic is bad and public transit is non-existent, so I just ended up walking everywhere except for the longest travels between towns.
+    > I spent this week on Phuket Island in Thailand. Points of interest in Phuket are spread out, traffic is bad and public transit is non-existent, so I just ended up walking everywhere except for the longest travels between towns.
+    >
+    > Why was Active Energy higher than expected for that one week in Phuket?
+    >
+    > The answer is **Body Mass**: While I weighed `75.2 kg` and `76.6 kg` respectively in the first and third weeks on this list (both in November 2024), I was `81.7 kg` by the time I was in Phuket two months later (in January 2025). 
+    > > That's how good the food in East Asia is, and I'm only human.
+    > It takes more effort (and hence burns more calories) to move a larger body mass.
 
-Why was Active Energy higher than expected for that one week in Phuket?
+The key observation here is that even though I was putting in my best effort to walk and do as many hikes as I could during these weeks, there are upper limits to how many calories I can burn in a week or in a month:
+* Up to 11x ~ 12x of daily average per week
+* Up to 40x ~ 42x of daily average per month
 
-The answer is **Body Mass**: While I weighed `75.2 kg` and `76.6 kg` respectively in the first and third weeks on this list (both in November 2024), I was `81.7 kg` by the time I was in Phuket two months later (in January 2025).
+The invisible "correcive measure" kicks in to prevent the body from burning more calories. 
 
-> That's how good the food in East Asia is, and I'm only human.
-
-In other words, it takes more effort (and hence burns more calories) to move a larger body mass.
+> Note that I wasn't tracking all this weekly or monthly average data in this much depth in the past nor was I trying to set or exceed some "calorie goals" on purpose. All of this activity and corrective measures took place naturally as part of my daily life and travels and I only noticed the data and patterns in hindsight.
 
 ## Yearly Averages
 
@@ -883,11 +885,11 @@ So far we have only looked at consistency in averages by splitting the dataset r
 
 **Observations**
 
-* The one-year (52 week) moving average never deviates outside of +/- 5% of the overall average, with an RMS error of only `18.99` cal/day vs Rolling Average.
+* The one-year (52 week) moving average never deviates outside of +/- 5% of the overall average, with an RMS error of only `18.99 cal/day` vs Rolling Average.
   > This is in agreement with the consistency in per-year and randomly split averages we saw before.
-* The six-month (26 week) moving average also stays within +/- 10% of the overall average, with a ~2.4x higher RMS error of `45.34` cal/day vs Rolling Average.
+* The six-month (26 week) moving average also stays within +/- 10% of the overall average, with a ~2.4x higher RMS error of `45.34 cal/day` vs Rolling Average.
 * The quarterly (13 week) moving average shows a more interesting trend.
-  * The RMS error of quarterly averages is `71.29` cal/day, which is 3.75x of that for yearly average.
+  * The RMS error of quarterly averages is `71.29 cal/day`, which is 3.75x of that for yearly average.
   * At times, the quarterly average can deviate by quite a lot above the overall average (up to +25%), but it deviates a lot less below the overall average (rarely below -10%).
   * There are two peaks: One in 2023 and another in 2024.
     > The first was 90 days traveling through Europe including hiking in Scotland, Austria and Switzerland.
@@ -899,7 +901,7 @@ So far we have only looked at consistency in averages by splitting the dataset r
     > This is the corrective action we have noticed before.
     > > Note that it isn't just the daily values that are lower during the "pull down" period, it is the entire quarterly moving average that shows a rapid decline after a rapid ascent. In other words, the large stacking increases in daily values during the ascent is countered by large stacking declines in daily activity during the descent.
   * On both occasions when the quarterly average has significantly exceeded the overall average, it has only stayed there for about 90 days before it gets "pulled down" again.
-    > This was inspite of my best effort to do as much as I can every day. Trhough various measures (physical and/or mental), my body simply would not let me indulge in more activity during these periods of decline. It almost works like magic.
+    > This was in spite of my best effort to do as much as I can every day. Through various measures (physical and/or mental), my body simply would not let me indulge in more activity during these periods of decline. It almost works like magic.
 
 These observations show that it is possible to temporarily exceed the average "activity budget" for short periods of time (up to 3 months), but the increase in activity will always be compensated for in the next few months to bring the overall average back to where it was before.
 
@@ -917,7 +919,7 @@ We noticed above that Stand Time shows similar consistency to Active Energy when
 
 * The half-yearly and quarterly moving averages show similar trends vs the yearly moving average, with the quarterly moving average showing short-term increases followed by corrective declines.
 * However, both the yearly and rolling averages show an overall long-term upward trend.
-  * The yearly moving average has grown by about `~10` minutes/year.
+  * The yearly moving average has grown by about `~10 min/year`.
 
 This shows that while there is a "Stand Budget" similar to the "Activity Budget" and any excess in Stand Time is compensated by a similar decline, it is possible to slowly improve this "Stand Budget" over time.
 
@@ -953,9 +955,8 @@ Now, let us look at how RMS error for Active Energy changes as a function of the
   * 3% for 9-month moving average.
   * 5% for 20-week moving average.
   * 10% for monthly moving average.
-* RMS error for quarterly moving average is about 7% vs Rolling Average.
 
-We conclude that to measure a value for "Activity Budget" that is within 5% of the actual value, a moving average of at least 20-weeks should be tracked. For a much tighter 2% estimate, a one-year moving average should be taken into account.
+We conclude that to measure an estimated value for "Activity Budget" that is within 5% of the actual value, a moving average of at least 20-weeks should be initially considered. For a much tighter 2% estimate, a one-year moving average must be taken into account.
 
 ---
 
