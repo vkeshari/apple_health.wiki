@@ -19,7 +19,7 @@ This is an analysis of my fitness data from these five years, how I did it, and 
 
 > [!TIP]
 >
-> This report contains several graphs. It is best viewed on a large screen like a tablet or computer. It is not recommended to read this report on a mobile phone screen.
+> This report contains several graphs. It is best viewed on a large screen like a tablet or computer. It is not recommended to read the full report on a mobile phone screen.
 
 ---
 
