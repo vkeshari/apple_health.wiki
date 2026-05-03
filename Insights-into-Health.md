@@ -1,4 +1,8 @@
 
+> [!TIP]
+>
+> This report contains several graphs. It is best viewed on a large screen like a tablet or computer. It is not recommended to read this report on a mobile phone.
+
 # Data
 
 ## Data Measurement
@@ -22,9 +26,9 @@ All data analyzed here was collected on my Apple Watch while I wore it:
 > * I have recorded every workout, including every time I went on a non-trivial walk.
 > * I have worn it in the same place on my wrist on my left arm every time.
 >
-> To the best of my understanding, this is the most I could have done to get the most accurate measurements from the device while also continuing to live a normal life working as a Software Engineer.
+> To the best of my understanding, this is the most I could have done to calibrate the device daily and get the most accurate measurements from it, while also continuing to live a normal life working as a Software Engineer.
 >
-> Note that during this time, Apple released several software updates for the device, some of which may have changed the way sensor data is calibrated or interpreted. There is nothing I could have done about it. Additionally, I had to factory-reset my watch 3 times during this 5 year period to pair it with new phones, which may have caused similar inconsistencies. However, the precautions taken above would have reduced the temporary impact of these changes (if any) as much as possible.
+> > Note that during this time, Apple released several software updates for the device, some of which may have changed the way sensor data is calibrated or interpreted. There is nothing I could have done about it. Additionally, I had to factory-reset my watch 3 times during this 5 year period to pair it with new phones, which may have caused similar inconsistencies. However, the precautions taken above would have reduced the temporary impact of these changes (if any) as much as possible.
 
 ## Data Extraction
 
@@ -166,7 +170,7 @@ For non-additive measures (series-type data), we will use a line graph.
 * Average Stair Ascent Speed has been mostly consistent at `0.25 - 0.3 m/s` as well.
   > I like to run up stairs leaping two at a time for quick cardio bursts, hence the speed.
 * A brief jump in both ascent and descent speed can be seen in the second half of 2023.
-  > This is when I was taking the Underground every day in **London, UK**. Walking up and down moving escalators is likely adding some "extra speed" as noise.
+  > This is when I was taking the Underground every day in **London, UK**. Walking up and down moving escalators likely added some "extra speed" as noise.
 
 ## Heart Health
 
@@ -214,13 +218,11 @@ This is where it gets interesting.
 
 ## The First "WOW" Moment
 
-The data on heart health above makes one thing very clear:
-
 > [!IMPORTANT]
 >
 > **The Takeaway**: It is often assumed that health is solely about exercise (running, lifting weights, fitness classes, etc.).
 >
-> This data provides **empirical proof** that **Regular Sleep** and a **Healthy Diet** are just as important for health as the workouts themselves. Focusing on these in addition to exercise can produce results comparable to professional athletes.
+> This data provides empirical evidence that **Regular Sleep** and a **Healthy Diet** are just as important for health as the workouts themselves. Focusing on these in addition to exercise can produce results comparable to professional athletes.
 
 ---
 
@@ -766,7 +768,7 @@ In other words, my body (and likely yours too) has a built-in "activity budget" 
 > * 15 months living in Bengaluru, India:
 >   * 8 months living in a serviced apartment,
 >   * 7 months living in a rented apartment.
-> * 6 months living in serviced apartments in South-east Asia.
+> * 6 months living in serviced apartments in Southeast Asia.
 > * 4 months living a serviced apartment in London.
 > * 3 months traveling through Europe, living in hotels.
 > * 6 weeks hiking in East Asia.
@@ -824,7 +826,7 @@ Consequently, 3-month (quarterly) bins represent the optimal window for maintain
 
 For comparison, let us also look at how consistent per-bin averages are for other additive metrics.
 
-> Note that Active Energy is shown again here for comparison. It is the same graph as above.
+> Note that Active Energy is shown again here for comparison. It is the same graph as seen above.
 
 <details><summary> Per-bin Averages by splits </summary><br>
 
@@ -865,10 +867,10 @@ So far we have only looked at consistency in averages by splitting the dataset r
 
 <details><summary> About this figure </summary><br>
 
-  * On the x-axis is time
+  * On the x-axis is time.
     > Note that the graphs begin at the start of 2022 instead of 2021. This is to allow the one-year and rolling averages to "burn-in" with at least one year of data.
     >
-    > The resulting graphs therefore only show a four year period.
+    > The resulting graphs therefore only show a four-year period.
   * On the y-axis are Moving Averages of Active Energy
     * Moving Averages are shown for rolling periods of 13, 26 and 52 weeks.
       > These correspond to quarterly, half-yearly and yearly moving averages respectively.
@@ -892,9 +894,9 @@ So far we have only looked at consistency in averages by splitting the dataset r
   * The RMS error of quarterly averages is `71.29 cal/day`, which is 3.75x of that for yearly average.
   * At times, the quarterly average can deviate by quite a lot above the overall average (up to +25%), but it deviates a lot less below the overall average (rarely below -10%).
   * There are two peaks: One in 2023 and another in 2024.
-    > The first was 90 days traveling through Europe including hiking in Scotland, Austria and Switzerland.
+    > The first was a 90-day trip through Europe including hiking in Scotland, Austria and Switzerland.
     >
-    > The second was a 4-week hiking trip to Taiwan and Hong Kong, followed by 60+ days exploring South-east Asia.
+    > The second was a 4-week hiking trip to Taiwan and Hong Kong, followed by 60+ days exploring Southeast Asia.
     >
     > I was more active than usual during both of these periods.
   * Each time the quarterly average goes above the overall average (most prominently seen in the two peaks above), it gets "pulled down" to below the overall average for some time so that the longer-term (half-yearly and yearly) averages maintain their consistency.
@@ -956,9 +958,86 @@ Now, let us look at how RMS error for Active Energy changes as a function of the
   * 5% for 20-week moving average.
   * 10% for monthly moving average.
 
-We conclude that to measure an estimated value for "Activity Budget" that is within 5% of the actual value, a moving average of at least 20-weeks should be initially considered. For a much tighter 2% estimate, a one-year moving average must be taken into account.
+We conclude that to measure an estimated value for "Activity Budget" that is within 5% of the actual value, a moving average of at least 20 weeks should be initially considered. For a much tighter 2% estimate, a one-year moving average must be taken into account.
 
 ---
 
 # Key Findings and Takeaways
 
+In this report, we have learned the following.
+* It can take a long period of **consistency and patience** (2+ years) to fully correct internal mechanisms in the body such as posture and walking asymmetry.
+* **Sleep and Diet**, in addition to exercise, significantly improve health and well-being.
+  * Without regular sleep and a healthy diet, the body does not receive the full benefits of exercise and performance plateaus after a certain point.
+  * It is even possible to achieve heart health equivalent to elite athletes by focusing on sleep and diet in addition to exercise.
+* Most key fitness metrics are highly correlated and their Daily Values follow a similar right-skewed log-normal distribution.
+  * Of all the key metrics, **Active Energy** is most representative of the overall fitness effort for each day. It is the only metric that needs to be tracked long-term and it can be used to make comparisons between days.
+* The body has a built-in limit to how much energy it can expend in a day. This **Activity Budget** is innate to a person.
+  * The Activity Budget cannot be increased with more exercise or lifestyle changes.
+  * Any excess activity over the Activity Budget acts as a loan that will eventually be recollected by the body through reduced activity in subsequent days.
+  * It is possible to exceed the Activity Budget for about 3 months before the body will force corrective measures to compensate for the excess activity.
+* For measuring one's Activity Budget, at least a 20-week moving average of Active Energy should be used to establish a baseline. A **one-year moving average** should be used for better accuracy.
+* For long-term health tracking and consistency, the **90-day moving average** of Active Energy should be maintained as close as possible to the one-year moving average.
+
+> [!IMPORTANT]
+>
+> The claims made above are based only on my own long-term fitness data. As such, they are not a scientific result. However, they are results that I have first-hand experience with, and I can recommend them to you if you are planning to embark upon or improve your own fitness journey.
+> 
+> If you have also worn your fitness tracker consistently and put in your best effort towards fitness daily for 2+ years, I highly encourage you to use this library to crunch your own fitness data and compare the results with mine.
+
+---
+
+# Practical Advice
+
+> [!NOTE]
+>
+> Heads up: This section reads like an essay and contains no data or insights.
+
+I spent most of my youth sitting in front of a computer screen. I rarely spent time outdoors. I had bad standing and seated posture. I sometimes got motivated to go to the gym, lift weights, and build big muscles. I spent several weeks in a row doing that. I did build big muscles each time, but I did not build fitness. And all those muscle gains disappeared within weeks each time when I eventually stopped going to the gym.
+
+I started my fitness journey in earnest only at age 33. I started going outdoors for a walk every day. I started doing bodyweight exercises (plank, good mornings, jumping jacks, pushups, squats, lunges) at home every day. I started standing more. I started walking more. I started taking the stairs more. I started going hiking every once in a while. I started stretching. I started meditating. I fixed my sleep. I fixed my diet. I started living an active lifestyle. I never stopped.
+
+When it comes to health and fitness, it is not effort that counts but consistency.
+
+We love making New Year's resolutions. On January 1st each year, we sign up for a gym membership and decide to buy new fitness gear, go on a diet, start taking supplements and follow fitness influencers for motivation, all at once. This is the wrong approach to fitness. There is a reason New Year's resolutions fail.
+
+> [!IMPORTANT]
+>
+> There is one and only one way to build a healthy lifestyle: Small, incremental lifestyle changes sustained over time.
+
+Emphasis on **Small**, **Incremental** and **Sustained**.
+
+If you are planning to embark upon your own fitness journey, start small.
+* Pick one small change you will make to your lifestyle that you will do every day.
+* How small? So small that you don't have to give yourself a reason to do it, nor need to make an excuse for not doing it.
+* Do that one thing, and only that one thing, every day without changing anything else in your lifestyle.
+* Do this for two weeks straight. Missed a day? No worries. Pick right back up the next day.
+* After two weeks of doing that one small thing every day, it will start to become a habit.
+* Rinse and repeat: Make another small change and do it every day for the next two weeks.
+* Start improving your life in episodes of two weeks each: One small change at a time. Small changes might not feel like much, but over the course of one year, you will stack 26 of them.
+* Instead of trying to stop indulging in whatever bad habits you may have, have your good habits slowly displace the bad ones.
+
+Stop thinking of sleep as an inconvenience that can be "gamed" with tea and coffee. Sleep is an essential part of health and everyone needs 7-8 hours of it every day. You cannot cheat sleep. Your body will eventually recover all lost sleep, and your mind and body will function in a reduced capacity throughout the period of sleep deprivation (in many, many ways visible and invisible). The only one way to game sleep is to get 7-8 hours of it every day and to go to bed and wake up at approximately the same time every day. Having a bedtime is a good thing.
+
+Stop thinking of diet as suffering. Instead of starting a 12-12 or 8-16 intermittent fasting routine, start eating dinner early and set a daily cutoff time for food intake, then move that cutoff time forward or back in small steps as necessary. Keto and paleo diets are buzzwords used to sell you stuff. All the nutrition you need can be found in everyday food. Unless a doctor has prescribed or recommended one to treat a specific deficiency, do not take supplements. Instead of taking vitamins, eat more fruits and vegetables. Instead of taking protein supplements, eat more eggs, meat and beans daily. Instead of taking fish-oil supplements, eat a fish every week. Instead of completely cutting out your favorite foods and drinks, limit them to once or twice a week.
+
+Stop thinking of weight loss as suffering. There is no exercise that will "burn belly fat". Weight loss is simple mathematics. Start eating slightly less and living a slightly more active life, slowly and step by step, and your body will start making up for the deficit in calories by burning stored fat. Keep making small changes until you are losing about 0.5 kg every week. Half a kg may not feel like much, but it adds up to 26 kg in one year. When you reach your goal, continue the good habits you have built over time to maintain your weight. Weight loss is about consistency, not speed.
+
+Stop thinking of exercise as sets and reps and one-hour sessions. Stop doing "20 pushups" or "1-minute planks" or "5 km runs". Do as many pushups as you can until you physically cannot do more, then stop. Hold that plank for as long as you can until you physically cannot, then stop. Run slowly for as long as you can, then stop. Focus on improving your form and posture during exercise, not on counting your reps. Focus not on how long you exercise, but how many days in a row you can exercise without feeling burnt out or needing a "rest day".
+
+Long term, build a lifestyle that lets you meet your Activity Budget every day. Build this lifstyle slowly over time through trial and error until you are spending roughly what your budget allows every day. Use a fitness tracker to track your activity if you need to. Instead of thinking about how many calories you can burn in a day, focus on "how" you will burn the calories in your budget each day.
+
+Don't be too hard on yourself. You don't have to suffer to be healthy. There is no report card for fitness and you won't be sent to the gulag for missing a goal or taking a break. The only thing that matters when it comes to long-term health and fitness is that you keep moving forward, no matter how slowly.
+
+And do not compare. Your fitness journey is your own fitness journey. Your body does not care about how fast you can run a mile, how many pushups you can do or how many reps and how many sets you can pump iron for, and it does not care about how much more or less other people can do those things.
+
+Is your life slightly more healthy than it was two weeks ago?
+
+Yes?
+
+Great! That's all that matters.
+
+Let's make it slightly better for the next two weeks.
+
+Keep going.
+
+---
