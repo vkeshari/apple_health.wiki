@@ -970,10 +970,10 @@ In this report, we have learned the following.
   * Without regular sleep and a healthy diet, the body does not receive the full benefits of exercise and performance plateaus after a certain point.
   * It is even possible to achieve heart health equivalent to elite athletes by focusing on sleep and diet in addition to exercise.
 * Most key fitness metrics are highly correlated and their Daily Values follow a similar right-skewed log-normal distribution.
-  * Of all the key metrics, **Active Energy** is most representative of the overall fitness effort for each day. It is the only metric that needs to be tracked long-term and it can be used to make comparisons between days.
+  * Of all the key metrics, **Active Energy** is the most representative of the overall fitness effort for each day. It is the only metric that needs to be tracked long-term, and it can be used to make comparisons between days.
 * The body has a built-in limit to how much energy it can expend in a day. This **Activity Budget** is innate to a person.
   * The Activity Budget cannot be increased with more exercise or lifestyle changes.
-  * Any excess activity over the Activity Budget acts as a loan that will eventually be recollected by the body through reduced activity in subsequent days.
+  * Any excess activity over the Activity Budget acts as a loan that will eventually be reclaimed by the body through reduced activity in subsequent days.
   * It is possible to exceed the Activity Budget for about 3 months before the body will force corrective measures to compensate for the excess activity.
 * For measuring one's Activity Budget, at least a 20-week moving average of Active Energy should be used to establish a baseline. A **one-year moving average** should be used for better accuracy.
 * For long-term health tracking and consistency, the **90-day moving average** of Active Energy should be maintained as close as possible to the one-year moving average.
