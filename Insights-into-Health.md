@@ -15,7 +15,7 @@ This is an analysis of my fitness data from these five years, how I did it, and 
 
 > [!TIP]
 >
-> If you only care about reading a summary of results in this report, jump to: [Key Results and Takeaways]()
+> If you only care about reading a summary of results from this report, jump to: **[Key Results and Takeaways](#key-results-and-takeaways)**
 
 > [!TIP]
 >
