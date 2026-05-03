@@ -7,7 +7,9 @@ This wiki contains reports on the analysis of my own health data from the past 5
 
 # Insights into Health
 
-**[[Report | Insights into Health]]**
+**[[Report | Insights into Health]]** on 5 years of aggregated Apple Health data and insights into how key measurements have changed over time.
+
+> Jump to: **[Key Results and Takeaways](https://github.com/vkeshari/apple_health/wiki/Insights-into-Health#key-results-and-takeaways)**
 
 ---
 
