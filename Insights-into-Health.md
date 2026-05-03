@@ -704,8 +704,10 @@ Some interesting things to note here vs the Most Active Days list seen earlier.
     >
     > Why was Active Energy higher than expected for that one week in Phuket?
     >
-    > The answer is **Body Mass**: While I weighed `75.2 kg` and `76.6 kg` respectively in the first and third weeks on this list (both in November 2024), I was `81.7 kg` by the time I was in Phuket two months later (in January 2025). 
+    > The answer is **Body Mass**: While I weighed `75.2 kg` and `76.6 kg` respectively in the first and third weeks on this list (both in November 2024), I was `81.7 kg` by the time I was in Phuket two months later (in January 2025).
+    > 
     > > That's how good the food in East Asia is, and I'm only human.
+    >
     > It takes more effort (and hence burns more calories) to move a larger body mass.
 
 The key observation here is that even though I was putting in my best effort to walk and do as many hikes as I could during these weeks, there are upper limits to how many calories I can burn in a week or in a month:
