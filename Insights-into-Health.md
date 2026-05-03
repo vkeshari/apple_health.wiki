@@ -11,7 +11,7 @@ My daily goals were set to:
 
 > These were the goals initially recommended by the Apple Watch when I first got it, and I never changed them. I just kept closing my rings every day for 5 years straight.
 
-This is an analysis of my fitness data from these five years, how I did it, and my advice for how you and others can do the same.
+This is an analysis of my fitness data from these five years, and my advice for how you can do the same.
 
 > [!TIP]
 >
