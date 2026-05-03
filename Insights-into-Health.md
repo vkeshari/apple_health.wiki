@@ -1,7 +1,27 @@
 
+# Background
+
+For 5 years, between 2021 and 2026, I wore my Apple Watch all day long and closed my rings every day.
+
+My daily goals were set to:
+
+* 730 calories
+* 30 miniutes of exercise
+* 12 standing hours
+
+> These were the goals initially recommended by the Apple Watch when I first got it, and I never changed them. I just kept closing my rings every day for 5 years straight.
+
+This is an analysis of my fitness data from these five years, how I did it, and my advice for how you and others can do the same.
+
 > [!TIP]
 >
-> This report contains several graphs. It is best viewed on a large screen like a tablet or computer. It is not recommended to read this report on a mobile phone.
+> If you only care about reading a summary of results in this report, jump to: [Key Results and Takeaways]()
+
+> [!TIP]
+>
+> This report contains several graphs. It is best viewed on a large screen like a tablet or computer. It is not recommended to read this report on a mobile phone screen.
+
+---
 
 # Data
 
@@ -13,8 +33,6 @@ All data analyzed here was collected on my Apple Watch while I wore it:
 * **For 5 years straight**.
 
 > Of course, I took it off during some activities like showering (when it also charged), but I put it  back on immediately every time.
-
-> I should add that I also closed my rings every day, which makes it a 5 year long unbroken streak.
 
 > [!IMPORTANT]
 > The Apple Watch is not a scientific instrument, but it is the best consumer device for fitness tracking that has been available on the market since 2020. Since it is impossible to wear lab equipment or a chest strap for 5 years straight, it is the best possible source of long-term fitness data.
@@ -962,7 +980,7 @@ We conclude that to measure an estimated value for "Activity Budget" that is wit
 
 ---
 
-# Key Findings and Takeaways
+# Key Results and Takeaways
 
 In this report, we have learned the following.
 * It can take a long period of **consistency and patience** (2+ years) to fully correct internal mechanisms in the body such as posture and walking asymmetry.
